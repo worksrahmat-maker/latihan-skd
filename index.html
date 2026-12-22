@@ -2,91 +2,171 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2563eb">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Latihan SKD">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Latihan SKD</title>
+<meta name="theme-color" content="#2563eb">
+<title>Latihan SKD CPNS 2026</title>
+<meta name="claude:search" content="Aplikasi belajar SKD CPNS 2026 dengan sidebar biru dan dashboard kartu statistik. Menu Mulai Belajar memandu langkah demi langkah: contoh soal dengan cara cepat, lalu coba kerjakan soal acak dengan timer target waktu. Dashboard menunjukkan perkiraan skor TWK, TIU, TKP, tipe soal terlemah, dan catatan skor tryout, mirip aplikasi bimbel online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--blue:#2563eb;--bluet:#eaf1ff;--green:#16a34a;--greent:#e8f8ee;--red:#dc2626;--redt:#fdecec;--amber:#b45309;--ambert:#fff6e5;--acc:#f59e0b;--th:#f8fafc}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--ink:#e6ebf5;--mut:#94a3b8;--line:#24324a;--blue:#5b8cff;--bluet:#1a2848;--green:#34d399;--greent:#0f2a22;--red:#f87171;--redt:#33171a;--amber:#fbbf24;--ambert:#2e2410;--th:#0f1829}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-#app{max-width:640px;margin:0 auto;min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-button{font:inherit;color:inherit;cursor:pointer}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
-.top h1{margin:0;font-size:18px;font-weight:800;line-height:1.25;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top .dot{width:12px;height:12px;border-radius:4px;background:var(--blue);flex:none}
-.back{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:24px;line-height:1;display:grid;place-items:center;padding:0 0 3px}
-.top.q .back{font-size:18px;padding:0}
-.pg{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .25s}
-.cnt{font-weight:700;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
-.pad{padding:16px}
-.hero{background:#2563eb;color:#fff;border-radius:18px;padding:18px;margin-bottom:8px}
-.hero b{font-size:20px}.hero p{margin:4px 0 14px;opacity:.9;font-size:15px}
-.hero .btn{background:#fff;color:#1d4ed8}.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
-.btn{display:block;width:100%;min-height:50px;border:1px solid transparent;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;padding:12px 16px;margin-top:10px}
-.btn.ghost{background:var(--card);color:var(--blue);border-color:var(--line)}
-.btn:active{transform:scale(.98)}
-.gh{font-size:17px;margin:22px 2px 8px;font-weight:800}.gh small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
-.sub{color:var(--mut);margin:0 2px 4px;font-size:15px}
-.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.item{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
-.item:last-child{border-bottom:0}.item:active{background:var(--bluet)}
-.item .nm{flex:1;font-weight:600}.item .ar{color:var(--mut);font-size:22px;line-height:1}.item .mn{font-size:13px;color:var(--mut)}
-.new{font-style:normal;font-size:11px;font-weight:700;background:var(--ambert);color:var(--amber);padding:2px 6px;border-radius:6px;vertical-align:2px}
-.foot{text-align:center;color:var(--mut);font-size:13px;margin:22px 8px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
-.lbl{display:block;font-size:14px;color:var(--blue);margin-bottom:2px}.lbl.kp{color:var(--amber);margin-top:10px}
-.tips{margin:4px 0 0;padding-left:20px}.tips li{margin:4px 0;font-size:15px}
-.mat h3{margin:0 0 6px;font-size:17px;color:var(--blue)}
-.mb p{margin:6px 0}.mb ul,.mb ol{padding-left:20px;margin:6px 0}.mb li{margin:4px 0}
-.mt{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}.mt td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}.mt td:first-child{background:var(--th)}
-.mb{overflow-x:auto}
-.inti{padding:14px 16px;border-radius:16px;background:var(--ambert);border:1px solid var(--line);margin-bottom:4px}.inti b{color:var(--amber)}.inti ul{margin:6px 0 0;padding-left:20px}.inti li{margin:4px 0;font-size:15px}
-.qz .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);background:var(--bluet);padding:4px 10px;border-radius:99px;margin-bottom:10px}
-.qt{font-size:17px;line-height:1.6;margin-bottom:14px;overflow-wrap:anywhere}
-.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.opts.figs{grid-template-columns:repeat(3,1fr)}
-.opt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font-size:16px;line-height:1.45}
-.opt .lt{flex:none;width:28px;height:28px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--mut)}
-.opt .tx{flex:1;min-width:0;overflow-wrap:anywhere}
-.opt em{flex:none;font-style:normal;font-weight:800;font-size:13px;color:var(--mut);background:var(--bg);border-radius:8px;padding:3px 8px}
-.opt:active:not(:disabled){border-color:var(--blue);background:var(--bluet)}
-.opt:disabled{cursor:default}
-.opt.ok{border-color:var(--green);background:var(--greent)}.opt.ok .lt{background:var(--green);color:#fff}.opt.ok em{color:var(--green)}
+:root{color-scheme:light;
+--bg:#f3f6fb;--card:#ffffff;--ink:#111827;--mut:#64748b;--line:#e5eaf2;
+--blue:#2563eb;--blue2:#1d4ed8;--bluet:#e8f0fe;
+--green:#16a34a;--greent:#e7f7ec;--purple:#7c3aed;--purplet:#f1eafe;
+--amber:#d97706;--ambert:#fef3e2;--red:#dc2626;--redt:#fdecec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden}
+button{font:inherit}
+.scroll{overflow-x:auto}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,#2563eb 240px,transparent 240px)}
+aside.side{background:linear-gradient(180deg,#1e40af,#2563eb 40%,#2563eb);color:#fff;padding:24px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px}
+.logo{display:grid;justify-items:center;text-align:center;gap:6px;padding:6px 0 10px}.logo svg{width:44px;height:44px}.logo b{font-size:22px;font-weight:800;line-height:1}.logo span{font-size:13px;opacity:.85}
+.menu{background:#fff;border-radius:16px;padding:10px;display:grid;gap:4px;align-content:start;flex:1}
+.menu a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+.menu a svg{width:20px;height:20px;flex:none;color:var(--mut)}
+.menu a:hover{background:var(--bluet)}
+.menu a.on{background:var(--blue);color:#fff}.menu a.on svg{color:#fff}
+.menu hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,3vw,32px);background:var(--card);border-bottom:1px solid var(--line)}
+.top h1{font-size:20px;margin:0;font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);font-weight:600}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.content{padding:24px clamp(16px,3vw,32px) 40px;display:grid;gap:22px;max-width:1280px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}aside.side{position:static;height:auto;padding:12px;gap:10px}.logo{display:none}.menu{display:flex;overflow-x:auto;padding:6px}.menu a{flex:none;padding:10px 12px}.menu hr{display:none}}
+.card{background:var(--card);border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04);padding:22px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.hd h2{font-size:17px;margin:0;font-weight:800}.hd a,.lnk{color:var(--blue);font-weight:700;font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer;padding:6px 0}
+.hero{background:linear-gradient(100deg,var(--bluet),#f6f9ff);border:1px solid var(--line);border-radius:20px;padding:28px 30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero small{font-size:18px;font-weight:600}.hero h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:4px 0 10px;color:var(--blue);font-weight:800}.hero p{margin:0 0 18px;color:var(--mut)}
+.hero .art{justify-self:end;width:100%;max-width:300px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .art{display:none}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1150px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}.stats .card{padding:18px}
+.stat{display:flex;gap:14px;align-items:center}
+.ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center}.ic svg{width:24px;height:24px}
+.ic.b{background:var(--bluet);color:var(--blue)}.ic.g{background:var(--greent);color:var(--green)}.ic.p{background:var(--purplet);color:var(--purple)}.ic.a{background:var(--ambert);color:var(--amber)}.ic.r{background:var(--redt);color:var(--red)}
+.stat span{display:block;font-size:13px;color:var(--mut);font-weight:600;line-height:1.3}.stat b{display:block;font-size:26px;line-height:1.2;font-weight:800}.stat em{display:block;font-style:normal;font-size:12px;font-weight:700;line-height:1.3}
+.c-b{color:var(--blue)}.c-g{color:var(--green)}.c-p{color:var(--purple)}.c-a{color:var(--amber)}.c-r{color:var(--red)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--blue2)}.btn svg{width:18px;height:18px}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.ghost:hover{background:var(--bluet)}
+.btn.lg{min-height:52px;font-size:17px;padding:12px 28px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600;background:#f8fafc}td b{font-weight:700}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}.pill.g{background:var(--greent);color:var(--green)}.pill.r{background:var(--redt);color:var(--red)}.pill.b{background:var(--bluet);color:var(--blue)}.pill.p{background:var(--purplet);color:var(--purple)}.pill.a{background:var(--ambert);color:var(--amber)}
+.focus{display:grid;gap:10px}
+.fi{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;border:1px solid var(--line);color:inherit;text-decoration:none;background:none;width:100%;text-align:left;cursor:pointer}
+.fi:hover{border-color:var(--blue);background:var(--bluet)}.fi .ic{width:44px;height:44px;border-radius:12px}.fi .ic svg{width:22px;height:22px}.fi b{display:block;font-size:15px}.fi span{font-size:13px;color:var(--mut)}.fi .go{margin-left:auto;color:var(--blue);font-weight:700;font-size:14px;flex:none}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:420px){.donut{grid-template-columns:minmax(0,1fr)}}
+.ring{width:150px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring::after{content:"";position:absolute;inset:18px;border-radius:50%;background:var(--card)}
+.ring div{position:relative;z-index:1;text-align:center}.ring b{display:block;font-size:30px;font-weight:800;line-height:1}.ring span{font-size:12px;color:var(--mut)}
+.leg{display:grid;gap:12px}.leg div{display:flex;align-items:center;gap:10px;font-size:14px}.leg i{width:12px;height:12px;border-radius:50%}.leg b{margin-left:auto}
+.gauge{display:grid;gap:6px;margin-bottom:16px}.gauge .t{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.gauge .t span{color:var(--mut)}
+.bar{position:relative;height:12px;background:var(--line);border-radius:6px}.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--green)}.bar i.low{background:var(--red)}
+.bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.6}
+.note{font-size:13px;color:var(--mut);margin:4px 0 0}
+.tof{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}.tof label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+input{font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:110px;min-height:46px}#to-n{width:170px}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tcard{display:grid;gap:10px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;cursor:pointer;text-align:left}
+.tcard:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(37,99,235,.08)}.tcard b{font-size:17px}.tcard small{color:var(--mut);font-size:13px}
+.tcard .row1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.mini i{display:block;height:100%;background:var(--green)}.mini i.low{background:var(--red)}
+/* ===== alur belajar ===== */
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.st{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mut)}
+.st i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:var(--line);color:var(--mut)}
+.st.on{border-color:var(--blue);color:var(--blue)}.st.on i{background:var(--blue);color:#fff}.st.ok{color:var(--green)}.st.ok i{background:var(--green);color:#fff}
+.sub3{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.sub3 .on{color:var(--blue);font-weight:700}.sub3 .ok{color:var(--green)}
+.lesson{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden}
+@media(max-width:900px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lq{padding:26px}.le{padding:26px;background:#f7f9ff;border-left:1px solid var(--line)}
+@media(max-width:900px){.le{border-left:0;border-top:1px solid var(--line)}}
+.le h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px;color:var(--blue)}.le h3 svg{width:20px;height:20px}
+.le .good{color:var(--green)}.le .bad{color:var(--red)}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.kick h2{font-size:clamp(22px,3vw,28px);margin:0;font-weight:800;line-height:1.15;width:100%}
+.target{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ambert);color:var(--amber)}.target svg{width:14px;height:14px}
+.jurus{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}.jurus li{display:flex;gap:10px;font-size:15px}.jurus li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--blue)}
+.how{font-size:15px;line-height:1.7;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.qt{font-size:17px;margin-bottom:16px;line-height:1.6}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}.opts.figs{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.opt{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:48px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;line-height:1.4;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--bluet)}.opt:disabled{cursor:default}
+.figs .opt{flex-direction:column;padding:8px}
+.opt .lt{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bluet);color:var(--blue);font-weight:800;font-size:14px}
+.opt .tx{flex:1}.opt em{font-style:normal;font-size:12px;font-weight:800;color:var(--mut)}
+.opt.ok{border-color:var(--green);background:var(--greent)}.opt.ok .lt{background:var(--green);color:#fff}
 .opt.no{border-color:var(--red);background:var(--redt)}.opt.no .lt{background:var(--red);color:#fff}
-.opt.mid{border-color:var(--amber);background:var(--ambert)}.opt.mid .lt{background:var(--amber);color:#fff}
-.figs .opt{flex-direction:column;align-items:center;padding:8px;gap:4px}
-.fig{width:100%;max-width:96px;aspect-ratio:1/1;color:var(--ink);display:block}
+.fig{width:100%;max-width:96px;aspect-ratio:1;color:var(--ink);display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}.row .fig{width:72px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pair{display:flex;align-items:center;gap:8px;margin-right:18px}.row.an span{font-weight:800;color:var(--blue)}.row.an b{font-size:20px;color:var(--mut)}
+.mx{display:grid;grid-template-columns:repeat(3,78px);gap:6px;margin-bottom:16px}.mx .fig{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .fig.q{color:var(--blue)}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}.row .fig{width:58px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.row.an{flex-direction:column;align-items:flex-start;gap:8px}
-.pair{display:flex;align-items:center;gap:8px}.row.an span{font-weight:800;color:var(--blue)}.row.an b{font-size:20px;color:var(--mut)}.row.an .fig{width:70px}
-.mx{display:grid;grid-template-columns:repeat(3,minmax(0,84px));gap:6px;margin-bottom:16px}.mx .fig{max-width:none;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.pemb{margin-top:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-.pemb>b{display:block;font-size:17px;margin-bottom:4px}.pemb.g>b{color:var(--green)}.pemb.r>b{color:var(--red)}
-.pemb.g{border-color:var(--green)}.pemb.r{border-color:var(--red)}
-.pemb div{font-size:15px;overflow-wrap:anywhere}.rem{margin:8px 0 0;font-size:14px;color:var(--amber);font-weight:600}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
-.bar .btn{max-width:608px;margin:0 auto}.hint{display:block;text-align:center;color:var(--mut);font-size:14px;padding:13px 0}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
-.tabs button{flex:1;max-width:300px;border:0;background:none;border-radius:12px;padding:6px 0;font-size:13px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabs button span{font-size:20px;line-height:1.1}.tabs button.on{color:var(--blue);background:var(--bluet)}
-.score{text-align:center;padding:24px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.score b{display:block;font-size:46px;line-height:1.1;font-weight:800}.score.g b{color:var(--green)}.score.r b{color:var(--red)}
-.score span{display:block;margin-top:6px;font-weight:600}.score small{display:block;color:var(--mut);margin-top:4px;font-size:14px}
-.rv summary{font-weight:600;font-size:15px;cursor:pointer;list-style-position:outside}
-.rv[open] summary{margin-bottom:10px}.rv p{margin:6px 0;font-size:15px}.rv .qt{font-size:15px}
-@media(min-width:520px){.opts.figs{grid-template-columns:repeat(5,1fr)}.row .fig{width:72px}}
+.navbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.timer{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.timer svg{width:22px;height:22px;color:var(--blue)}.timer b{font-size:22px;font-variant-numeric:tabular-nums;min-width:3.2ch}.timer span{font-size:13px;color:var(--mut);font-weight:600}
+.timer .tb{width:120px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.timer .tb i{display:block;height:100%;background:var(--blue);transition:width 1s linear}
+.timer.late{border-color:var(--red)}.timer.late b,.timer.late svg{color:var(--red)}.timer.late .tb i{background:var(--red)}
+.big{text-align:center;padding:40px 24px}.big .ic{margin:0 auto 14px;width:72px;height:72px;border-radius:20px}.big .ic svg{width:36px;height:36px}.big h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px;font-weight:800}.big p{color:var(--mut);margin:0 auto 22px;max-width:52ch}
+.big .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 auto 24px;max-width:620px}.mrow div{padding:14px;border-radius:12px;background:var(--bg)}.mrow b{display:block;font-size:24px;font-weight:800}.mrow span{font-size:13px;color:var(--mut)}
+.kbd{font-size:13px;color:var(--mut)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.menu a .badge{margin-left:auto;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px}
+.today{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.today a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}.today a:hover{border-color:var(--blue)}.today svg{width:16px;height:16px;color:var(--blue)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}@media(max-width:1000px){.sim{grid-template-columns:minmax(0,1fr)}}
+.simside{display:grid;gap:12px;position:sticky;top:16px}.ng b{font-size:13px;color:var(--mut)}
+.nav10{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:6px}
+.nav10 button{min-height:32px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.nav10 button.ans{background:var(--blue);border-color:var(--blue);color:#fff}.nav10 button.rag{background:var(--amber);border-color:var(--amber);color:#fff}.nav10 button.cur{outline:3px solid var(--ink);outline-offset:1px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}.dot.ans{background:var(--blue)}.dot.rag{background:var(--amber)}
+.opt.sel{border-color:var(--blue);background:var(--bluet)}.opt.sel .lt{background:var(--blue);color:#fff}
+.pemb{display:grid;gap:18px}.pb{padding:18px;border:1px solid var(--line);border-radius:14px}
+.flash{max-width:720px;margin:0 auto;width:100%;text-align:center;padding:34px 26px}.ff{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.4;margin:18px 0}.fbb{font-size:19px;line-height:1.6;margin:0 0 6px;color:var(--blue);font-weight:600}
+.flash hr{border:0;border-top:1px dashed var(--line);margin:0 0 18px}.flash .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.mat{padding:28px clamp(18px,3vw,34px)}.mat h3{font-size:18px;margin:22px 0 8px;color:var(--blue)}.mat p,.mat li{font-size:16px;line-height:1.7}.mat ul,.mat ol{padding-left:22px;margin:0}.mat li{margin-bottom:4px}
+.mt{border-collapse:collapse;width:100%;margin:6px 0}.mt td{border:1px solid var(--line);padding:9px 12px;font-size:15px;vertical-align:top}.mt td:first-child{background:#f8fafc;white-space:nowrap}
+@media(max-width:600px){.mt td:first-child{white-space:normal}}
+.inti{margin-top:24px;padding:16px 18px;border-radius:14px;background:var(--ambert);border:1px solid #f6d9a8}.inti b{display:flex;align-items:center;gap:8px;color:var(--amber);font-size:16px}.inti svg{width:18px;height:18px}.inti ul{margin:8px 0 0}
+.matlist{display:grid;gap:10px}.md{border:1px solid var(--line);border-radius:14px}.md summary{display:flex;align-items:center;gap:14px;padding:12px 14px;cursor:pointer;list-style:none}.md summary::-webkit-details-marker{display:none}
+.md summary .ic{width:42px;height:42px;border-radius:12px}.md summary b{display:block}.md summary span span{font-size:13px;color:var(--mut)}.md[open] summary{border-bottom:1px solid var(--line)}.md .mat{padding:4px 20px 18px}
+.pill:not(.g):not(.r):not(.b):not(.p):not(.a){background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.adapt{margin:0 0 12px;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.55}.adapt.r{background:var(--redt);border:1px solid #f5c2c2}.adapt.g{background:var(--greent);border:1px solid #b7e4c7}
+.concept{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px 12px}.concept summary{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--blue);padding:12px 0;cursor:pointer}.concept summary svg{width:18px;height:18px}.concept h3{font-size:15px;margin:14px 0 6px}.concept p,.concept li,.concept td{font-size:14px}.concept ul{padding-left:20px;margin:0}
+.kbd .pill{margin-left:4px}
+.ready{display:flex;gap:18px;align-items:flex-start;border:2px solid var(--amber);background:linear-gradient(100deg,var(--ambert),var(--card))}.ready h2{margin:0 0 6px;font-size:19px}.ready p{margin:0 0 14px;color:var(--mut)}
+.ah{font-size:16px;margin:20px 0 8px}.alist{margin:0;padding-left:22px;display:grid;gap:8px}.alist li{line-height:1.6}
+.ta{width:100%;font:13px/1.4 ui-monospace,monospace;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;word-break:break-all}
+footer{padding:0 clamp(16px,3vw,32px) 28px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){aside.side{position:sticky;top:0;z-index:20;padding:8px 10px;box-shadow:0 2px 8px rgba(15,23,42,.15)}.menu{padding:4px;border-radius:12px;gap:2px;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{font-size:14px;padding:8px 11px;min-height:38px;gap:8px}.menu a svg{width:17px;height:17px}
+.top{padding:10px 14px;flex-wrap:wrap;gap:2px 10px}.top h1{font-size:18px}.chip{font-size:12px}
+.content{padding:14px 12px 32px;gap:14px}.card{padding:16px;border-radius:14px}.hero{padding:20px 18px;border-radius:16px}.hero small{font-size:15px}.hero h2{font-size:26px}
+.steps{gap:6px}.steps .st{font-size:13px;padding:5px 10px}.sub3{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:12px;gap:6px;scrollbar-width:none}.sub3 span{flex:none}.sub3::-webkit-scrollbar{display:none}
+.qt{font-size:16px}.opt{font-size:15px}}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div class="app">
+<aside class="side">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg><b>SKD 2026</b><span>Latihan CPNS<br>Pengolah Data dan Informasi</span></div>
+  <nav class="menu" id="menu"></nav>
+</aside>
+<div>
+  <div class="top"><h1 id="ttl">Dashboard</h1><span class="chip" id="sync"><i></i>Memuat data</span></div>
+  <main class="content" id="main"><p>Memuat...</p></main>
+  <footer>Soal dibuat sesuai kisi-kisi SKD 2026 (KepmenPANRB 674/2026), bukan soal resmi BKN.</footer>
+</div>
+</div>
 <script>
 // Bank soal statis. Format umum: o[0] = jawaban benar, sisanya pengecoh (diacak saat tampil).
 // TKP: o berurutan dari skor 5 sampai 1.
@@ -696,6 +776,99 @@ tkp('tkp_rad', [
 
 </script>
 <script>
+// Kartu hafalan TWK. Format: [dek, depan, belakang]. Tambah kartu baru di AKHIR dek supaya id tidak bergeser.
+window.CARDS = {
+pancasila: {n:'Pancasila & lambang negara', c:[
+ ['Lambang sila ke-1 Pancasila?','Bintang'],
+ ['Lambang sila ke-2 Pancasila?','Rantai'],
+ ['Lambang sila ke-3 Pancasila?','Pohon beringin'],
+ ['Lambang sila ke-4 Pancasila?','Kepala banteng'],
+ ['Lambang sila ke-5 Pancasila?','Padi dan kapas'],
+ ['Jumlah butir pengamalan Pancasila (TAP MPR No. I/MPR/2003)?','45 butir: sila 1 = 7, sila 2 = 10, sila 3 = 7, sila 4 = 10, sila 5 = 11'],
+ ['Jumlah bulu Garuda Pancasila: sayap, ekor, pangkal ekor, leher?','Sayap 17, ekor 8, pangkal ekor 19, leher 45 → 17-8-1945'],
+ ['Garis hitam tebal di tengah perisai Garuda melambangkan?','Garis khatulistiwa'],
+ ['Semboyan Bhinneka Tunggal Ika diambil dari kitab apa dan karya siapa?','Kitab Sutasoma, karya Mpu Tantular (zaman Majapahit)'],
+ ['Perancang lambang Garuda Pancasila?','Sultan Hamid II'],
+ ['Tanggal Hari Lahir Pancasila?','1 Juni (Keppres No. 24 Tahun 2016)'],
+ ['Tanggal Hari Kesaktian Pancasila?','1 Oktober'],
+ ['Kedudukan Pancasila sebagai sumber dari segala sumber hukum diatur di?','UU No. 12 Tahun 2011, Pasal 2'],
+ ['Pancasila sebagai ideologi terbuka artinya?','Nilai dasarnya tetap, tetapi penerapannya bisa menyesuaikan perkembangan zaman'],
+ ['Tiga tingkatan nilai Pancasila?','Nilai dasar, nilai instrumental, nilai praksis'],
+ ['Empat konsensus kebangsaan?','Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika'],
+]},
+sejarah: {n:'Sejarah & tanggal penting', c:[
+ ['Budi Utomo berdiri tanggal? Pendirinya?','20 Mei 1908, dr. Soetomo (gagasan dr. Wahidin Sudirohusodo). Diperingati Hari Kebangkitan Nasional'],
+ ['Organisasi pertama yang terang-terangan berpolitik dan menuntut merdeka?','Indische Partij (1912), didirikan Tiga Serangkai: Douwes Dekker, Tjipto Mangoenkoesoemo, Ki Hajar Dewantara'],
+ ['Sarekat Dagang Islam didirikan tahun & oleh siapa?','1905 (sumber lain 1911), oleh H. Samanhudi. Kemudian menjadi Sarekat Islam'],
+ ['Sumpah Pemuda dibacakan tanggal? Di kongres apa?','28 Oktober 1928, Kongres Pemuda II'],
+ ['Lagu Indonesia Raya diciptakan & pertama diperdengarkan kapan?','Ciptaan W.R. Supratman, pertama diperdengarkan 28 Oktober 1928'],
+ ['BPUPKI: ketua dan tanggal pelantikan?','Ketua dr. Radjiman Wedyodiningrat, dilantik 28 Mei 1945'],
+ ['Sidang I BPUPKI tanggal berapa dan membahas apa?','29 Mei – 1 Juni 1945, membahas dasar negara'],
+ ['Urutan pengusul dasar negara di sidang I BPUPKI?','29 Mei Muh. Yamin, 31 Mei Soepomo, 1 Juni Soekarno (istilah "Pancasila")'],
+ ['Piagam Jakarta disusun tanggal? Oleh?','22 Juni 1945, oleh Panitia Sembilan (ketua Soekarno)'],
+ ['Sidang II BPUPKI tanggal berapa dan membahas apa?','10 – 17 Juli 1945, membahas rancangan UUD'],
+ ['PPKI dibentuk tanggal? Ketua dan wakilnya?','7 Agustus 1945, ketua Soekarno, wakil Moh. Hatta'],
+ ['Peristiwa Rengasdengklok terjadi tanggal?','16 Agustus 1945'],
+ ['Teks proklamasi dirumuskan di rumah siapa dan diketik siapa?','Rumah Laksamana Maeda, diketik Sayuti Melik'],
+ ['Proklamasi dibacakan di mana?','Jl. Pegangsaan Timur No. 56, Jakarta, 17 Agustus 1945'],
+ ['Hasil sidang PPKI 18 Agustus 1945?','Mengesahkan UUD 1945, memilih Soekarno-Hatta sebagai presiden & wakil, membentuk KNIP (sementara)'],
+ ['Siapa yang mengusulkan perubahan sila pertama Piagam Jakarta pada 18 Agustus 1945?','Moh. Hatta, setelah mendapat masukan tokoh dari Indonesia bagian timur'],
+ ['Hari Pahlawan tanggal? Peristiwa apa?','10 November, pertempuran Surabaya 1945'],
+ ['Hari Bela Negara tanggal? Peristiwa apa?','19 Desember, pembentukan PDRI (Pemerintahan Darurat RI) 1948 oleh Syafruddin Prawiranegara'],
+ ['Konferensi Meja Bundar & pengakuan kedaulatan?','KMB di Den Haag 23 Agustus – 2 November 1949. Pengakuan kedaulatan 27 Desember 1949'],
+ ['Dekrit Presiden 5 Juli 1959 isinya?','Bubarkan Konstituante, berlaku kembali UUD 1945 (UUDS 1950 tidak berlaku), bentuk MPRS dan DPAS'],
+ ['Deklarasi Djuanda tanggal? Isi pokoknya?','13 Desember 1957 (Hari Nusantara): laut di antara pulau-pulau Indonesia adalah wilayah NKRI'],
+ ['Konstitusi yang pernah berlaku di Indonesia (urut)?','UUD 1945 (1945–1949), Konstitusi RIS (1949–1950), UUDS 1950 (1950–1959), UUD 1945 (1959–sekarang, diamandemen 1999–2002)'],
+ ['Wawasan Nusantara diakui dunia lewat?','UNCLOS 1982, diratifikasi lewat UU No. 17 Tahun 1985'],
+]},
+uud: {n:'Pasal UUD 1945', c:[
+ ['Amandemen UUD 1945: berapa kali dan tahun berapa?','4 kali: 1999, 2000, 2001, 2002'],
+ ['Pasal 1 ayat (1)','Negara Indonesia ialah negara kesatuan yang berbentuk republik'],
+ ['Pasal 1 ayat (2)','Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD'],
+ ['Pasal 1 ayat (3)','Negara Indonesia adalah negara hukum'],
+ ['Pasal 3: wewenang MPR?','Mengubah dan menetapkan UUD, melantik presiden/wapres, dan memberhentikan presiden/wapres menurut UUD'],
+ ['Pasal 6A','Presiden dan wakil presiden dipilih dalam satu pasangan secara langsung oleh rakyat'],
+ ['Pasal 7','Masa jabatan presiden & wapres 5 tahun, dapat dipilih kembali dalam jabatan yang sama hanya untuk satu kali masa jabatan'],
+ ['Pasal 18','Pemerintahan daerah (provinsi, kabupaten, kota)'],
+ ['Pasal 20 ayat (1)','DPR memegang kekuasaan membentuk undang-undang'],
+ ['Pasal 22C & 22D','Dewan Perwakilan Daerah (DPD)'],
+ ['Pasal 22E','Pemilihan umum: langsung, umum, bebas, rahasia, jujur, adil, tiap 5 tahun'],
+ ['Pasal 23E','Badan Pemeriksa Keuangan (BPK)'],
+ ['Pasal 24B dan 24C','24B Komisi Yudisial, 24C Mahkamah Konstitusi'],
+ ['Pasal 26','Warga negara dan penduduk'],
+ ['Pasal 27 ayat (1), (2), (3)','(1) sama kedudukan di hukum & pemerintahan, (2) hak atas pekerjaan & penghidupan layak, (3) hak & kewajiban ikut bela negara'],
+ ['Pasal 28','Kemerdekaan berserikat, berkumpul, mengeluarkan pikiran lisan dan tulisan'],
+ ['Pasal 28A – 28J','Hak asasi manusia. 28A hak hidup, 28E kebebasan beragama & berpendapat, 28J kewajiban menghormati HAM orang lain'],
+ ['Pasal 29','(1) Negara berdasar atas Ketuhanan Yang Maha Esa, (2) negara menjamin kemerdekaan memeluk agama dan beribadat'],
+ ['Pasal 30 ayat (1)','Tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara'],
+ ['Pasal 31','Pendidikan. Ayat (4): anggaran pendidikan minimal 20% dari APBN dan APBD'],
+ ['Pasal 32','Kebudayaan nasional dan bahasa daerah'],
+ ['Pasal 33 ayat (3)','Bumi, air, dan kekayaan alam di dalamnya dikuasai negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat'],
+ ['Pasal 34 ayat (1)','Fakir miskin dan anak terlantar dipelihara oleh negara'],
+ ['Pasal 35, 36, 36A, 36B','35 bendera Sang Merah Putih, 36 bahasa Indonesia, 36A lambang Garuda Pancasila, 36B lagu Indonesia Raya'],
+ ['Pasal 37 ayat (5)','Bentuk NKRI tidak dapat dilakukan perubahan'],
+]},
+asn: {n:'Nilai ASN & integritas', c:[
+ ['Core values ASN "BerAKHLAK"?','Berorientasi pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif'],
+ ['9 nilai antikorupsi (KPK)?','Jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil'],
+ ['5 nilai dasar bela negara (UU 23/2019)?','Cinta tanah air, sadar berbangsa & bernegara, setia pada Pancasila, rela berkorban, kemampuan awal bela negara'],
+ ['Gratifikasi wajib dilaporkan ke KPK paling lambat?','30 hari kerja sejak diterima'],
+ ['Undang-undang ASN terbaru?','UU No. 20 Tahun 2023 tentang ASN'],
+ ['Fungsi ASN (UU ASN)?','Pelaksana kebijakan publik, pelayan publik, perekat dan pemersatu bangsa'],
+]},
+baku: {n:'Kata baku', c:[
+ ['apotek / apotik','apotek'],['praktik / praktek','praktik'],['analisis / analisa','analisis'],['risiko / resiko','risiko'],
+ ['nasihat / nasehat','nasihat'],['izin / ijin','izin'],['silakan / silahkan','silakan'],['mengubah / merubah','mengubah'],
+ ['aktivitas / aktifitas','aktivitas'],['kreativitas / kreatifitas','kreativitas'],['kuitansi / kwitansi','kuitansi'],['hakikat / hakekat','hakikat'],
+ ['karier / karir','karier'],['objek / obyek','objek'],['antre / antri','antre'],['sekadar / sekedar','sekadar'],
+ ['imbau / himbau','imbau'],['andal / handal','andal'],['zaman / jaman','zaman'],['Jumat / Jum\'at','Jumat'],
+ ['jadwal / jadual','jadwal'],['cendekiawan / cendikiawan','cendekiawan'],['teladan / tauladan','teladan'],['frekuensi / frekwensi','frekuensi'],
+ ['ijazah / ijasah','ijazah'],['sistem / sistim','sistem'],['efektif / efektip','efektif'],['standar / standard','standar'],
+]},
+};
+
+</script>
+<script>
 // Materi singkat per tipe soal. Format: {w: menit baca, s: [[judul, html], ...], inti: [poin wajib ingat]}
 window.MATERI = {
 'twk-nas': {w: 3, s: [
@@ -1196,8 +1369,8 @@ window.GEN = GEN;
 </script>
 <script>
 {
-const G = window.GEN;
-const bank = (k, tkp) => o => G.fromBank(k, tkp);
+const G = window.GEN, $ = s => document.querySelector(s), main = $('#main');
+const bank = (k, tkp) => () => G.fromBank(k, tkp);
 const TYPES = [
   {id:'twk-nas', g:'twk', n:'Nasionalisme', gen: bank('twk_nas'), j:['Nasionalisme = cinta tanah air tanpa merendahkan bangsa lain.','Coret jawaban ekstrem (melarang semua, memboikot) dan jawaban pasif.','Hafal tonggak: 1908 Budi Utomo, 1928 Sumpah Pemuda, 1957 Djuanda.']},
   {id:'twk-int', g:'twk', n:'Integritas', gen: bank('twk_int'), j:['Integritas = pikiran, kata, dan tindakan selaras + jujur.','Hadiah karena jabatan = gratifikasi: tolak dengan sopan.','Data dan laporan tidak boleh dimanipulasi, siapa pun yang minta.']},
@@ -1222,167 +1395,652 @@ const TYPES = [
   {id:'tkp-pro', g:'tkp', n:'Profesionalisme', gen: bank('tkp_pro', 1), j:['Mau belajar + tetap bertanggung jawab.','Prioritaskan tugas dan komunikasikan progres.','Kritik: terima dengan tenang, catat, perbaiki.']},
   {id:'tkp-rad', g:'tkp', n:'Anti radikalisme', gen: bank('tkp_rad', 1), j:['Tolak + nasihati + laporkan.','Jangan sebar konten kebencian.','Hormati perbedaan keyakinan, tidak memaksakan kehendak.']}
 ];
+const T = Object.fromEntries(TYPES.map(t => [t.id, t]));
+const TGT = {'tiu-dsr':10,'twk-nas':40,'twk-int':40,'twk-bn':40,'twk-4k':40,'twk-bi':50,'tiu-sil':50,'tiu-ind':50,'tiu-ana':90,'tiu-hit':45,'tiu-der':45,'tiu-pk':60,'tiu-cer':90,'tiu-ser':45,'tiu-anf':45,'tiu-mat':60};
+TYPES.forEach(t => t.tgt = TGT[t.id] || 30);
 const KEPEPET = {"tiu-hit": ["Lihat pilihan jawaban dulu: cek angka satuan terakhirnya, sering langsung ketemu.", "Bulatkan angkanya, hitung kasar, pilih jawaban yang paling dekat.", "Lewat batas waktu: tebak, tandai, lanjut. Jangan pernah kosong."], "tiu-der": ["Cukup hitung selisih 2–3 angka terakhir.", "Angkanya naik-turun? Lihat angka ke-1, 3, 5 saja (deret lompat).", "Buntu: pilih jawaban yang selisihnya paling mirip dengan pola terakhir."], "tiu-pk": ["Ada x² = angka → hampir pasti 'tidak dapat ditentukan'.", "a% × b lawan b% × a → pasti sama.", "Buntu: hitung salah satunya saja, perkirakan yang lain."], "tiu-cer": ["Baca pertanyaannya saja dulu, lalu masukkan pilihan jawaban ke cerita (mulai dari yang tengah).", "Coret pilihan yang tidak masuk akal (umur aneh, waktu terlalu lama).", "Lewat batas waktu: tebak, tandai, kerjakan di akhir kalau sempat."], "tiu-ser": ["Cek 1 elemen yang paling gampang dilihat (isi hitam/kosong), coret pilihan yang salah.", "Baru cek elemen kedua: arah atau jumlah.", "Tinggal 2 pilihan dan waktu habis: pilih salah satu, peluangnya 50%."], "tiu-anf": ["Cari 1 perubahan A ke B: diputar, dibalik isi, atau ditambah jumlah.", "Coret pilihan yang isinya atau jumlahnya beda dari seharusnya.", "Tinggal 2 pilihan: biasanya bedanya arah putar. Bayangkan jarum jam."], "tiu-mat": ["Lihat baris ke-3 saja: bentuk dan isi apa yang belum muncul?", "Coret pilihan yang bentuknya sudah ada di baris itu.", "Tinggal 2 pilihan: cek kolom ke-3 dari atas ke bawah."]};
 TYPES.forEach(t => t.k = KEPEPET[t.id]);
-
-// ===== Versi HP: materi + latihan soal, tanpa simpan progres =====
-const $ = s => document.querySelector(s), app = $('#app');
-const T = {}; TYPES.forEach(t => { T[t.id] = t; });
+const MATH = ['tiu-hit','tiu-der','tiu-pk','tiu-cer'], FIG = ['tiu-ser','tiu-anf','tiu-mat'];
+const EXAM = TYPES.filter(t => !t.warm);
+const CHEAT = [...MATH, ...FIG];
+const STRONG = EXAM.filter(t => !CHEAT.includes(t.id)).map(t => t.id);
+const recent = id => { const l = S.types[id]?.last || []; return l.length ? l.reduce((a, b) => a + b, 0) / l.length : null; };
+const perfect = id => (S.types[id]?.last || []).length >= 8 && recent(id) >= .9;
+const isWeakArea = id => id === 'tiu-dsr' || MATH.includes(id) || FIG.includes(id);
+const mastered = id => (S.types[id]?.n || 0) >= 6 && acc(id) >= .7;
+const tgtFor = t => t.tgt; // hitungan & gambar: target = batas waktu ujian, lewat = tebak dan lanjut
+const triesFor = t => t.tries || (STRONG.includes(t.id) ? 5 : 3);
+const GROUPS = {twk:{n:'TWK', f:'Tes Wawasan Kebangsaan', soal:30, max:150, pg:65, c:'b'}, tiu:{n:'TIU', f:'Tes Intelegensia Umum', soal:35, max:175, pg:80, c:'p'}, tkp:{n:'TKP', f:'Tes Karakteristik Pribadi', soal:45, max:225, pg:166, c:'g'}};
 const L = 'ABCDE';
-const GRP = [['twk', 'TWK', 'Wawasan kebangsaan · 30 soal di ujian'], ['tiu', 'TIU', 'Intelegensia umum · 35 soal di ujian'], ['tkp', 'TKP', 'Karakteristik pribadi · 45 soal di ujian']];
-const MATH = ['tiu-dsr', 'tiu-hit', 'tiu-der', 'tiu-pk', 'tiu-cer', 'tiu-ser', 'tiu-anf', 'tiu-mat'];
-const PER = 10;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  home: ico('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),
+  play: ico('<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>'),
+  flag: ico('<path d="M4 21V4h12l-2 4 2 4H4"/>'),
+  brain: ico('<path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-2Z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>'),
+  heart: ico('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>'),
+  clip: ico('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>'),
+  doc: ico('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+  target: ico('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+  check: ico('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M8.5 14l2.5 2.5L16 12"/>'),
+  clock: ico('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>'),
+  trophy: ico('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/>'),
+  fire: ico('<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-9-1 3-3 3-3 6-1-1-2-2-2-4-2 2-3 4-3 7a6 6 0 0 0 6 6Z"/>'),
+  bolt: ico('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
+  arrow: ico('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  redo: ico('<path d="M4 12a8 8 0 1 0 3-6.3"/><path d="M4 4v5h5"/>')
+};
+const GI = {twk: I.flag, tiu: I.brain, tkp: I.heart};
 
-let quiz = null; // {ids, title, i, list:[{q, id, ch}], rem:{id, sub, n}}
-
-function nav(h) { if (location.hash === h) route(); else location.hash = h; }
-function top(title, back) {
-  return `<header class="top">${back ? `<button class="back" data-go="${back}" aria-label="Kembali">‹</button>` : '<span class="dot"></span>'}<h1>${title}</h1></header>`;
+// ===== penyimpanan =====
+let S = {v:1, types:{}, sessions:[], tryouts:[]}, db = null, dbState = 'memuat';
+function loadLocal() { try { const x = JSON.parse(localStorage.getItem('cpns_stats') || 'null'); if (x && x.types) S = x; } catch (e) {} }
+function syncChip() { $('#sync').innerHTML = `<i style="background:var(--${dbState === 'awan' ? 'green' : dbState === 'memuat' ? 'amber' : 'mut'})"></i>${dbState === 'awan' ? 'Progres tersimpan di akun' : dbState === 'memuat' ? 'Memuat data' : 'Progres tersimpan di browser ini'}`; }
+async function initDb() {
+  try {
+    const c = await window.claude?.use?.('db'); if (!c) { dbState = 'lokal'; return syncChip(); }
+    const snap = await Promise.race([c.doc('progress/stats').get(), new Promise((_, r) => setTimeout(() => r('timeout'), 10000))]);
+    if (snap.exists) { const d = JSON.parse(JSON.stringify(snap.data())); if (d.types) S = d; }
+    else if (snap.metadata?.fromCache) { dbState = 'lokal'; return syncChip(); }
+    db = c; dbState = 'awan';
+  } catch (e) { dbState = 'lokal'; }
+  syncChip(); if (!flow) route();
 }
-function tabs(on) {
-  return `<nav class="tabs"><button data-go="#" class="${on === 'l' ? 'on' : ''}"><span>✎</span>Latihan</button><button data-go="#materi" class="${on === 'm' ? 'on' : ''}"><span>☰</span>Materi</button></nav>`;
+function save() {
+  try { localStorage.setItem('cpns_stats', JSON.stringify(S)); } catch (e) {}
+  if (db) db.doc('progress/stats').set(S).catch(() => { dbState = 'lokal'; syncChip(); });
 }
-
-// ===== beranda =====
-function home() {
-  let h = top('Latihan SKD') + `<main class="pad">
-  <section class="hero"><b>Latihan cepat</b><p>${PER} soal campur TWK, TIU verbal, dan TKP. Cocok buat 10 menit di jalan.</p>
-  <button class="btn" data-mix="strong">Mulai ${PER} soal acak</button>
-  <button class="btn ghost" data-mix="all">Acak semua tipe (termasuk hitungan)</button></section>`;
-  for (const [g, n, d] of GRP) {
-    h += `<h2 class="gh">${n} <small>${d}</small></h2><div class="list">`;
-    for (const t of TYPES.filter(x => x.g === g)) h += `<button class="item" data-go="#t/${t.id}"><span class="nm">${t.n}${t.baru ? ' <i class="new">baru</i>' : ''}</span><span class="ar">›</span></button>`;
-    h += `</div>`;
-  }
-  h += `<p class="foot">Progres tidak disimpan. Tutup aplikasinya kapan saja, mulai lagi kapan saja.</p></main>` + tabs('l');
-  return h;
-}
-
-// ===== halaman tipe =====
-function typePage(id) {
-  const t = T[id]; if (!t) return home();
-  const M = window.MATERI[id];
-  return top(t.n, '#') + `<main class="pad">
-  <div class="card"><b class="lbl">Jurus inti</b><ul class="tips">${t.j.map(x => `<li>${x}</li>`).join('')}</ul>
-  ${t.k ? `<b class="lbl kp">Jurus kepepet</b><ul class="tips">${t.k.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
-  <button class="btn" data-start="${id}">Mulai ${PER} soal</button>
-  ${M ? `<button class="btn ghost" data-go="#m/${id}">Baca materi (±${M.w} menit)</button>` : ''}
-  </main>` + tabs('l');
-}
-
-// ===== materi =====
-function materiList() {
-  let h = top('Materi') + `<main class="pad"><p class="sub">Materi singkat per tipe soal. Baca 2–4 menit, lalu langsung latihan.</p>`;
-  for (const [g, n] of GRP) {
-    h += `<h2 class="gh">${n}</h2><div class="list">`;
-    for (const t of TYPES.filter(x => x.g === g && window.MATERI[x.id])) h += `<button class="item" data-go="#m/${t.id}"><span class="nm">${t.n}</span><span class="mn">${window.MATERI[t.id].w} mnt</span><span class="ar">›</span></button>`;
-    h += `</div>`;
-  }
-  return h + `</main>` + tabs('m');
-}
-function materiPage(id) {
-  const t = T[id], M = window.MATERI[id]; if (!t || !M) return materiList();
-  return top(t.n, '#materi') + `<main class="pad mat">
-  ${M.s.map(([j, b]) => `<section class="card"><h3>${j}</h3><div class="mb">${b}</div></section>`).join('')}
-  ${M.inti ? `<section class="inti"><b>Wajib ingat</b><ul>${M.inti.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}
-  <button class="btn" data-start="${id}">Latihan ${PER} soal ${esc(t.n.toLowerCase())}</button>
-  </main>` + tabs('m');
+const st = id => S.types[id] || (S.types[id] = {n:0, c:0, pts:0, ms:0});
+const acc = id => { const s = S.types[id]; if (!s || !s.n) return null; return T[id].g === 'tkp' ? s.pts / (5 * s.n) : s.c / s.n; };
+const avgSec = id => { const s = S.types[id]; return s && s.n ? Math.round(s.ms / s.n / 1000) : null; };
+function avgOf(ids) { const xs = ids.map(acc).filter(x => x != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; }
+function groupAcc(g) { const xs = EXAM.filter(t => t.g === g).map(t => acc(t.id)).filter(x => x != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; }
+const pct = x => x == null ? '–' : Math.round(x * 100) + '%';
+const score = id => { const n = S.types[id]?.n || 0; return n < 3 ? -1 + n / 10 : (recent(id) ?? acc(id)); };
+const weakest = (k, g, ids) => EXAM.filter(t => (!g || t.g === g) && (!ids || ids.includes(t.id))).map(t => ({t, a: acc(t.id), n: S.types[t.id]?.n || 0})).sort((x, y) => score(x.t.id) - score(y.t.id)).slice(0, k);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function streak() {
+  const days = new Set(S.sessions.map(s => new Date(s.t).toDateString())); let n = 0; const d = new Date();
+  if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);
+  while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
+  return n;
 }
 
-// ===== latihan =====
-function startQuiz(ids, title) {
-  quiz = {ids, title, i: 0, list: [], rem: null};
-  nextQ();
-  nav('#q');
-}
-function nextQ() {
-  let id, opt = {};
-  if (quiz.rem && quiz.rem.n > 0) { id = quiz.rem.id; opt = {sub: quiz.rem.sub}; quiz.rem.n--; }
-  else id = quiz.ids.length === 1 ? quiz.ids[0] : quiz.ids[Math.floor(Math.random() * quiz.ids.length)];
-  let q;
-  try { q = T[id].gen(opt); } catch (e) { q = T[id].gen({}); }
-  quiz.list.push({q, id, ch: null});
-}
-function quizPage() {
-  if (!quiz) return home();
-  const it = quiz.list[quiz.i], q = it.q, t = T[it.id], done = it.ch !== null;
-  const pct = Math.round(quiz.i / PER * 100);
-  let h = `<header class="top q"><button class="back" data-quit aria-label="Keluar">✕</button><div class="pg"><i style="width:${pct}%"></i></div><span class="cnt">${quiz.i + 1}/${PER}</span></header>
-  <main class="pad qz"><div class="tag">${t.n}${q.subN ? ` · ${q.subN}` : ''}</div>
-  <div class="qt">${q.q}</div>${q.fig || ''}
-  <ol class="opts ${q.figOpts ? 'figs' : ''}">${q.opts.map((o, i) => {
-    let c = ''; if (done) { if (q.tkp) c = q.scores[i] === 5 ? 'ok' : i === it.ch ? 'mid' : ''; else if (i === q.a) c = 'ok'; else if (i === it.ch) c = 'no'; }
-    const sc = done && q.tkp ? `<em>${q.scores[i]}</em>` : '';
-    return `<li><button class="opt ${c} ${i === it.ch ? 'sel' : ''}" data-i="${i}" ${done ? 'disabled' : ''}><span class="lt">${L[i]}</span><span class="tx">${o}</span>${sc}</button></li>`;
+// ===== komponen soal =====
+function optsHTML(q, reveal, chosen) {
+  return `<ol class="opts ${q.figOpts ? 'figs' : ''}">${q.opts.map((o, i) => {
+    let cls = ''; if (reveal) { if (i === q.a) cls = 'ok'; else if (i === chosen) cls = 'no'; }
+    const sc = reveal && q.tkp ? `<em>${q.scores[i]} poin</em>` : '';
+    return `<li><button class="opt ${cls}" data-i="${i}" ${reveal ? 'disabled' : ''}><span class="lt">${L[i]}</span><span class="tx">${o}</span>${sc}</button></li>`;
   }).join('')}</ol>`;
-  if (done) {
-    const good = q.tkp ? q.scores[it.ch] >= 4 : it.ch === q.a;
-    const head = q.tkp ? `${q.scores[it.ch]} poin${q.scores[it.ch] === 5 ? ' · Mantap!' : ''}` : good ? 'Benar!' : `Salah · jawaban: ${L[q.a]}`;
-    h += `<section class="pemb ${good ? 'g' : 'r'}"><b>${head}</b><div>${q.e}</div>
-    ${!good && quiz.rem && quiz.rem.id === it.id && quiz.rem.n > 0 ? `<p class="rem">Soal berikutnya jenis yang sama, biar nempel.</p>` : ''}</section>`;
-  }
-  h += `</main><footer class="bar">${done ? `<button class="btn" data-next>${quiz.i + 1 >= PER ? 'Lihat hasil' : 'Lanjut'}</button>` : `<span class="hint">Pilih satu jawaban</span>`}</footer>`;
-  return h;
 }
-function answer(i) {
-  const it = quiz.list[quiz.i]; if (it.ch !== null) return;
-  it.ch = i;
-  const q = it.q, bad = q.tkp ? q.scores[i] <= 3 : i !== q.a;
-  // salah di soal generator → 2 soal berikutnya jenis yang sama (maks sisa soal)
-  if (bad && q.sub != null && quiz.i + 1 < PER) quiz.rem = {id: it.id, sub: q.sub, n: Math.min(2, PER - quiz.i - 1)};
-  render();
-  const p = $('.pemb'); if (p) setTimeout(() => p.scrollIntoView({behavior: 'smooth', block: 'nearest'}), 30);
-}
-function next() {
-  if (quiz.i + 1 >= PER) { nav('#hasil'); return; }
-  quiz.i++; nextQ(); render(); window.scrollTo(0, 0);
-}
-function resultPage() {
-  if (!quiz) return home();
-  const L2 = quiz.list.filter(x => x.ch !== null);
-  let ok = 0, pts = 0, tkpN = 0;
-  for (const x of L2) { if (x.q.tkp) { tkpN++; pts += x.q.scores[x.ch]; if (x.q.scores[x.ch] >= 4) ok++; } else if (x.ch === x.q.a) ok++; }
-  const bad = L2.filter(x => x.q.tkp ? x.q.scores[x.ch] <= 3 : x.ch !== x.q.a);
-  const pc = Math.round(ok / Math.max(1, L2.length) * 100);
-  const msg = pc >= 90 ? 'Nyaris sempurna. Pertahankan!' : pc >= 70 ? 'Bagus. Cek lagi yang salah di bawah.' : 'Belum nempel. Baca materinya dulu, lalu ulang.';
-  const one = quiz.ids.length === 1 ? quiz.ids[0] : null;
-  return top('Hasil', '#') + `<main class="pad">
-  <section class="score ${pc >= 70 ? 'g' : 'r'}"><b>${ok}/${L2.length}</b><span>${msg}</span>${tkpN ? `<small>TKP: ${pts} dari ${tkpN * 5} poin</small>` : ''}</section>
-  ${bad.length ? `<h2 class="gh">Yang perlu dicek (${bad.length})</h2>${bad.map(x => `<details class="card rv"><summary>${T[x.id].n}: ${esc(x.q.q.replace(/<[^>]+>/g, ' ').slice(0, 70))}…</summary>
-    <div class="qt">${x.q.q}</div>${x.q.fig || ''}<p><b>Jawaban lu:</b> ${x.q.opts[x.ch]}${x.q.tkp ? ` (${x.q.scores[x.ch]} poin)` : ''}</p><p><b>Terbaik:</b> ${x.q.opts[x.q.a]}</p><div class="mb">${x.q.e}</div></details>`).join('')}` : ''}
-  <button class="btn" data-again>Ulang ${PER} soal lagi</button>
-  ${one && window.MATERI[one] ? `<button class="btn ghost" data-go="#m/${one}">Baca materi ${esc(T[one].n.toLowerCase())}</button>` : ''}
-  <button class="btn ghost" data-go="#">Ke beranda</button></main>`;
+const qHTML = q => `<div class="qt">${q.q}</div>${q.fig || ''}`;
+const tgtTag = t => `<span class="target">${I.clock}Target ${tgtFor(t)} detik per soal${tgtFor(t) !== t.tgt ? ` (latihan) · ujian ${t.tgt}` : ''}</span>`;
+
+// ===== menu =====
+const MENU = [['dashboard','Dashboard',I.home],['belajar','Mulai belajar',I.play],['materi','Materi',I.brain],['hafalan','Hafalan TWK',I.doc],['ulang','Ulang soal salah',I.redo],['simulasi','Simulasi tryout',I.clock],['twk','TWK',I.flag],['tiu','TIU',I.brain],['tkp','TKP',I.heart],['tryout','Catatan tryout',I.clip],['sinkron','Sinkron HP/laptop',I.redo]];
+function menu(h) {
+  $('#menu').innerHTML = MENU.map(([k, n, ic], i) => `${i === 6 ? '<hr>' : ''}<a href="#${k}" class="${h === k ? 'on' : ''}">${ic}${n}${k === 'ulang' && revDue().length ? `<span class="badge">${revDue().length}</span>` : ''}${k === 'simulasi' && readiness() ? '<span class="badge" style="background:var(--amber)">!</span>' : ''}</a>`).join('');
+  $('#ttl').textContent = (MENU.find(m => m[0] === h) || MENU[0])[1];
 }
 
-// ===== router =====
-function route() {
-  const h = location.hash || '#';
-  let html;
-  if (h === '#q') html = quizPage();
-  else if (h === '#hasil') html = resultPage();
-  else if (h === '#materi') html = materiList();
-  else if (h.startsWith('#m/')) html = materiPage(h.slice(3));
-  else if (h.startsWith('#t/')) html = typePage(h.slice(3));
-  else html = home();
-  app.innerHTML = html;
-  if (h !== '#q') window.scrollTo(0, 0);
+// ===== dashboard =====
+const heroArt = `<svg class="art" viewBox="0 0 300 170" aria-hidden="true"><ellipse cx="160" cy="158" rx="130" ry="9" fill="var(--line)"/>
+<rect x="70" y="118" width="170" height="34" rx="6" fill="#1d4ed8"/><rect x="78" y="124" width="156" height="8" rx="3" fill="#fff" opacity=".9"/>
+<rect x="84" y="86" width="150" height="32" rx="6" fill="#f59e0b"/><rect x="92" y="92" width="136" height="7" rx="3" fill="#fff" opacity=".9"/>
+<rect x="96" y="56" width="132" height="30" rx="6" fill="#2563eb"/><rect x="104" y="62" width="118" height="7" rx="3" fill="#fff" opacity=".9"/>
+<circle cx="232" cy="40" r="30" fill="var(--card)" stroke="#16a34a" stroke-width="6"/><path d="M232 24v16l10 7" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M40 150c0-30 8-50 18-62M58 88c-14-2-22 6-24 16 12 2 20-4 24-16ZM52 112c12-8 24-6 30 2-10 8-22 8-30-2Z" stroke="#16a34a" stroke-width="4" fill="#4ade80"/></svg>`;
+function dashboard() {
+  const sc = g => groupAcc(g) == null ? null : Math.round(groupAcc(g) * GROUPS[g].max);
+  const tot = ['twk','tiu','tkp'].every(g => sc(g) != null) ? sc('twk') + sc('tiu') + sc('tkp') : null;
+  const totalQ = EXAM.reduce((a, t) => a + (S.types[t.id]?.n || 0), 0);
+  const done = EXAM.filter(t => S.types[t.id]?.n).length;
+  const allAcc = (() => { const xs = EXAM.map(t => acc(t.id)).filter(x => x != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; })();
+  const ontime = (() => { let a = 0, n = 0; EXAM.forEach(t => { const s = avgSec(t.id); if (s != null) { n++; if (s <= t.tgt) a++; } }); return n ? a + '/' + n : '–'; })();
+  const plan = pickPlan();
+  const ga = ['twk','tiu','tkp'].map(g => groupAcc(g));
+  const cols = ['var(--blue)','var(--purple)','var(--green)'];
+  const ringBg = (() => { const v = ga.map(x => x || 0), s = v.reduce((a, b) => a + b, 0); if (!s) return 'var(--line)'; let a = 0; return 'conic-gradient(' + v.map((x, i) => { const p0 = a; a += x / s * 100; return `${cols[i]} ${p0}% ${a}%`; }).join(',') + ')'; })();
+  main.innerHTML = `${readyCard()}
+  <section class="hero">
+    <div><small>Selamat belajar,</small><h2>${tot == null ? 'Yuk mulai sesi pertamamu' : `Perkiraan skor SKD: ${tot}`}</h2>
+    <p>${tot == null ? 'Tiap sesi: 3 tipe andalan (TKP, TWK, TIU verbal) + 1 tipe hitungan atau gambar. Tiap tipe: materi singkat → contoh + cara cepat → latihan soal.' : `Target 410+. Sesi berikutnya: ${plan.map(id => T[id].n).join(', ')}.`}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><a class="btn lg" href="#belajar">${I.play}Mulai belajar</a><span class="pill r" style="font-size:14px;padding:6px 12px">${streak()} hari beruntun</span></div>
+    <div class="today">${[[`#hafalan`, I.doc, `${cardQueue().length} kartu hafalan`, cardQueue().length], [`#ulang`, I.redo, `${revDue().length} soal salah perlu diulang`, revDue().length]].filter(x => x[3]).map(([h, ic, tx]) => `<a href="${h}">${ic}${tx}</a>`).join('')}</div></div>${heroArt}
+  </section>
+  <section class="stats">
+    ${[['b', I.target, 'Perkiraan SKD', tot ?? '–', tot == null ? 'Belum cukup data' : 'dari 550'],
+       ['g', I.doc, 'Soal dikerjakan', totalQ, `${done}/${EXAM.length} tipe dicoba`],
+       ['p', I.check, 'Ketepatan', pct(allAcc), 'Semua tipe'],
+       ['a', I.clock, 'Tipe sudah cepat', ontime, 'Sesuai target waktu']].map(([c, ic, l, v, s]) =>
+      `<div class="card stat"><div class="ic ${c}">${ic}</div><div><span>${l}</span><b>${v}</b><em class="c-${c}">${s}</em></div></div>`).join('')}
+  </section>
+  <section class="grid2">
+    <div class="card"><div class="hd"><h2>Strategi 1 bulan: sempurnain yang bisa</h2></div>
+      <div class="gauge"><div class="t">Tipe andalan yang udah nyaris sempurna<span>${STRONG.filter(perfect).length} / ${STRONG.length}</span></div><div class="bar"><i style="width:${STRONG.filter(perfect).length / STRONG.length * 100}%"></i></div></div>
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">${[
+      ['g', I.heart, 'TKP target 205+', 'Rata-rata 4,6 poin per soal. Semua aspek sampai 90% jawaban terbaik.'],
+      ['b', I.flag, 'TWK target 115+', 'Hafalan + soal kasus. 23 benar dari 30.'],
+      ['p', I.brain, 'TIU target 90+: 18 benar dari 35', 'Verbal (silogisme, induktif, analitis) 13 dari 14 + 5 dari hitungan/gambar.'],
+      ['a', I.bolt, 'Hitungan & gambar: jurus kepepet', 'Ambil yang gampang, sisanya tebak cerdas. Jangan kosong.']].map(([c, ic, h, p]) =>
+      `<div class="stat" style="align-items:flex-start"><div class="ic ${c}" style="width:40px;height:40px;border-radius:12px">${ic}</div><div><b style="font-size:15px;line-height:1.35">${h}</b><span>${p}</span></div></div>`).join('')}</div>
+      <p class="note" style="margin-top:14px">"Nyaris sempurna" = minimal 90% dari 10 soal terakhir. Hitungan target: TKP 205 + TWK 115 + TIU 90 = <b>410</b>. Ada cadangan 10 poin di atas 400 buat jaga-jaga.</p></div>
+    <div class="card"><div class="hd"><h2>Rencana 30 hari</h2>${daysLeft() == null ? '' : `<span class="pill ${daysLeft() <= 7 ? 'r' : 'b'}" style="font-size:14px">H-${daysLeft()}</span>`}</div>
+      <form id="tdf" class="tof" style="margin-bottom:12px"><label>Tanggal tes SKD<input id="td" type="date" value="${S.testDate || ''}" style="width:170px"></label><button class="btn ghost">Simpan</button></form>
+      <div class="focus">${PLAN.map((p, i) => `<div class="fi" style="cursor:default;${curWeek() === i + 1 ? 'border-color:var(--blue);background:var(--bluet)' : ''}"><span class="ic ${curWeek() === i + 1 ? 'b' : ''}" style="background:${curWeek() === i + 1 ? '' : 'var(--bg)'}">${i + 1}</span><span><b>${p[0]}${curWeek() === i + 1 ? ' · minggu ini' : ''}</b><span>${p[1]}</span></span></div>`).join('')}</div>
+      <p class="note" style="margin-top:12px">Tiap hari (1–2 jam): 1 sesi "Mulai belajar" (±45 menit) + 15–30 menit hafalan TWK atau bahas ulang soal yang salah.</p></div>
+  </section>
+  <section class="grid2">
+    <div class="card"><div class="hd"><h2>Perlu latihan lagi</h2><a href="#belajar">Mulai sesi</a></div>
+      <div class="focus">${weakest(5).map(w => `<a class="fi" href="#b-${w.t.id}"><span class="ic ${GROUPS[w.t.g].c}">${GI[w.t.g]}</span><span><b>${w.t.n}</b><span>${GROUPS[w.t.g].n} · ${w.n < 3 ? (w.n ? `baru ${w.n} soal` : 'belum dicoba') : `ketepatan ${pct(w.a)} · ${avgSec(w.t.id)} dtk/soal (target ${tgtFor(w.t)})`}</span></span><span class="go">Latih →</span></a>`).join('')}</div></div>
+    <div class="card"><div class="hd"><h2>Perkiraan nilai per tes</h2></div>
+      ${['twk','tiu','tkp'].map(g => { const G2 = GROUPS[g], v = sc(g);
+        return `<div class="gauge"><div class="t">${G2.n}<span>${v == null ? 'belum ada data' : `${v} / ${G2.max}`}</span></div><div class="bar"><i style="width:${v == null ? 0 : v / G2.max * 100}%" class="${v != null && v < G2.pg ? 'low' : ''}"></i><s style="left:${G2.pg / G2.max * 100}%"></s></div></div>`; }).join('')}
+      <p class="note">Garis hitam = batas lulus (TWK 65, TIU 80, TKP 166). Merah = masih di bawah batas.</p></div>
+  </section>
+  <section class="grid2">
+    <div class="card"><div class="hd"><h2>Riwayat latihan</h2></div>
+      ${S.sessions.length ? `<div class="scroll"><table><thead><tr><th>Tanggal</th><th>Tipe soal</th><th>Hasil</th><th>Waktu/soal</th></tr></thead><tbody>${S.sessions.slice(-6).reverse().map(s => { const t = T[s.ids?.[0]]; const sec = s.ms ? Math.round(s.ms / s.n / 1000) : null;
+        return `<tr><td>${new Date(s.t).toLocaleDateString('id-ID', {day:'numeric', month:'short'})}</td><td><b>${t ? t.n : esc(s.name || 'Campur')}</b></td><td><span class="pill ${s.c / s.n >= .7 ? 'g' : 'r'}">${s.c}/${s.n}</span></td><td>${sec == null ? '–' : `${sec} dtk${t ? (sec <= t.tgt ? ' <span class="pill g">cepat</span>' : ' <span class="pill a">lambat</span>') : ''}`}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="note">Belum ada latihan. Mulai dari tombol "Mulai belajar".</p>'}</div>
+    <div class="card"><div class="hd"><h2>Gambaran ketepatan</h2></div>
+      <div class="donut"><div class="ring" style="background:${ringBg}"><div><b>${pct(allAcc)}</b><span>Ketepatan total</span></div></div>
+      <div class="leg">${['twk','tiu','tkp'].map((g, i) => `<div><i style="background:${cols[i]}"></i>${GROUPS[g].n}<b>${pct(ga[i])}</b></div>`).join('')}</div></div></div>
+  </section>`;
+  bindDash(); bindReady();
 }
-const render = () => { app.innerHTML = quizPage(); };
-window.addEventListener('hashchange', route);
-app.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.go != null) nav(b.dataset.go);
-  else if (b.dataset.start) startQuiz([b.dataset.start], T[b.dataset.start].n);
-  else if (b.dataset.mix) startQuiz(b.dataset.mix === 'all' ? TYPES.filter(t => t.id !== 'tiu-dsr').map(t => t.id) : TYPES.filter(t => !MATH.includes(t.id)).map(t => t.id), 'Acak');
-  else if (b.dataset.i != null && b.classList.contains('opt')) answer(+b.dataset.i);
-  else if (b.dataset.next != null) next();
-  else if (b.dataset.quit != null) nav(quiz && quiz.ids.length === 1 ? '#t/' + quiz.ids[0] : '#');
-  else if (b.dataset.again != null) startQuiz(quiz.ids, quiz.title);
-});
-route();
+
+function bindDash() { const f = $('#tdf'); if (f) f.onsubmit = e => { e.preventDefault(); S.testDate = $('#td').value; save(); dashboard(); }; }
+// ===== daftar tipe per tes =====
+function groupPage(g) {
+  const G2 = GROUPS[g];
+  main.innerHTML = `<section class="card"><div class="hd"><div><h2>${G2.f}</h2><p class="note">${G2.soal} soal di ujian · nilai maks ${G2.max} · batas lulus ${G2.pg}</p></div><a class="btn" href="#b-${weakest(1, g)[0].t.id}">${I.play}Latih tipe terlemah</a></div></section>
+  <section class="types">${TYPES.filter(t => t.g === g).map(t => { const a = acc(t.id), n = S.types[t.id]?.n || 0;
+    return `<a class="tcard" href="#b-${t.id}"><div class="row1"><span class="ic ${G2.c}" style="width:44px;height:44px;border-radius:12px">${GI[g]}</span>${t.baru ? '<span class="pill p">Baru 2026</span>' : ''}</div><b>${t.n}</b>
+      <span class="mini"><i style="width:${a == null ? 0 : a * 100}%" class="${a != null && a < .7 ? 'low' : ''}"></i></span>
+      <small>${n ? `Ketepatan ${pct(a)} · ${n} soal · ${avgSec(t.id)} dtk/soal` : 'Belum dicoba'} · target ${tgtFor(t)} dtk</small>${hasLv(t) || weakSub(t.id) != null ? `<small>${hasLv(t) ? `<span class="pill">Level ${lvOf(t.id)} · ${LVN[lvOf(t.id)]}</span> ` : ''}${weakSub(t.id) != null ? `<span class="pill r">Lemah: ${subName(t, weakSub(t.id))}</span>` : ''}</small>` : ''}</a>`; }).join('')}</section>`;
+}
+
+// ===== catatan tryout =====
+function tryoutPage() {
+  main.innerHTML = `<section class="card"><div class="hd"><h2>Catat skor tryout</h2></div>
+    <p class="note" style="margin:0 0 14px">Isi setelah lu ngerjain tryout dari bimbel, supaya perkembangannya kelihatan.</p>
+    <form id="tof" class="tof"><label>Nama tryout<input id="to-n" required placeholder="TO 39"></label><label>TWK<input id="to-a" type="number" min="0" max="150" required></label><label>TIU<input id="to-b" type="number" min="0" max="175" required></label><label>TKP<input id="to-c" type="number" min="0" max="225" required></label><button class="btn">Simpan</button></form></section>
+  <section class="card"><div class="hd"><h2>Riwayat tryout</h2></div>
+    ${S.tryouts.length ? `<div class="scroll"><table><thead><tr><th>Tanggal</th><th>Tryout</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Status</th></tr></thead><tbody>${S.tryouts.slice().reverse().map(t => { const tot = t.twk + t.tiu + t.tkp, ok = t.twk >= 65 && t.tiu >= 80 && t.tkp >= 166;
+      return `<tr><td>${new Date(t.t).toLocaleDateString('id-ID')}</td><td><b>${esc(t.name)}</b></td><td class="${t.twk < 65 ? 'c-r' : ''}">${+t.twk}</td><td class="${t.tiu < 80 ? 'c-r' : ''}">${+t.tiu}</td><td class="${t.tkp < 166 ? 'c-r' : ''}">${+t.tkp}</td><td><b>${tot}</b></td><td><span class="pill ${ok ? 'g' : 'r'}">${ok ? 'Lulus batas' : 'Belum lulus'}</span></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="note">Belum ada skor tryout.</p>'}</section>`;
+  $('#tof').onsubmit = e => { e.preventDefault();
+    S.tryouts.push({t: Date.now(), name: $('#to-n').value.slice(0, 60), twk: +$('#to-a').value, tiu: +$('#to-b').value, tkp: +$('#to-c').value}); save(); tryoutPage(); };
+}
+
+// ===== ALUR BELAJAR =====
+let flow = null, tick = null, keyH = null;
+const PLAN = [['Minggu 1: TKP + TWK inti','6 aspek TKP sampai 90%, hafalan Pancasila, UUD, sejarah.'],['Minggu 2: TWK lengkap + TIU verbal','Silogisme, penalaran induktif, analitis sampai hampir semua benar.'],['Minggu 3: Jaga andalan + jurus kepepet','Hitungan dan gambar pakai trik cepat. Kerjakan 2 tryout bimbel.'],['Minggu 4: Simulasi','2–3 tryout penuh 100 menit, bahas ulang yang salah, istirahat H-1.']];
+function daysLeft() { if (!S.testDate) return null; const d = new Date(S.testDate + 'T00:00:00'), n = new Date(); n.setHours(0, 0, 0, 0); return Math.max(0, Math.round((d - n) / 864e5)); }
+function curWeek() { const d = daysLeft(); if (d == null) return 1; return Math.min(4, Math.max(1, 4 - Math.floor((d - 1) / 7))); }
+function pickPlan() {
+  let pool = STRONG.filter(id => !perfect(id)); if (pool.length < 3) pool = STRONG.slice();
+  const strong = weakest(3, null, pool).map(w => w.t.id);
+  const cheat = weakest(1, null, CHEAT)[0].t.id;
+  return [...strong, cheat];
+}
+const LVN = ['', 'Mudah', 'Sedang', 'Sulit'];
+const hasLv = t => !!t.gen.lvl;
+const lvOf = id => S.types[id]?.lv || (CHEAT.includes(id) || id === 'tiu-dsr' ? 1 : 2);
+function weakSub(id) { const sb = S.types[id]?.subs; if (!sb) return null; let best = null, bs = .7; for (const k in sb) { const [n, c] = sb[k]; if (n >= 2 && c / n < bs) { bs = c / n; best = +k; } } return best; }
+const subName = (t, k) => t.gen.subs ? t.gen.subs[k] : null;
+const genFor = (t, sub) => hasLv(t) ? t.gen({lv: lvOf(t.id), sub: sub ?? undefined}) : t.gen();
+const needMat = id => !!(window.MATERI || {})[id] && ((S.types[id]?.n || 0) < 10 || (recent(id) ?? 0) < .8);
+function enterType(f) { f.rem = null; f.total = triesFor(T[f.ids[f.ti]]); f.hasMat = needMat(f.ids[f.ti]); f.step = f.hasMat ? 'mat' : 'learn'; f.ex = null; f.saved = false; }
+function startFlow(ids) { flow = {ids, ti: 0, k: 0, res: [], all: [], ex: null}; enterType(flow); render(); }
+const matBody = id => { const m = MATERI[id]; return `${m.s.map(([h, b]) => `<h3>${h}</h3>${b}`).join('')}<div class="inti"><b>${I.target}Wajib nempel di kepala</b><ul>${m.inti.map(x => `<li>${x}</li>`).join('')}</ul></div>`; };
+function materiPage() {
+  main.innerHTML = `<section class="card"><div class="hd"><div><h2>Materi singkat semua tipe soal</h2><p class="note" style="font-size:14px">Materi ini otomatis muncul di awal tiap tipe soal waktu "Mulai belajar", sampai tipe itu lu kuasai (80% benar dari 10 soal terakhir). Di sini lu bisa baca ulang kapan aja.</p></div></div></section>
+  ${['twk', 'tiu', 'tkp'].map(g => `<section class="card"><div class="hd"><h2>${GROUPS[g].f}</h2></div><div class="matlist">${TYPES.filter(t => t.g === g && MATERI[t.id]).map(t => `<details class="md"><summary><span class="ic ${GROUPS[g].c}">${GI[g]}</span><span><b>${t.n}</b><span>±${MATERI[t.id].w} menit baca${CHEAT.includes(t.id) ? ' · cukup jurus kepepet' : ''}</span></span></summary><div class="mat">${matBody(t.id)}<p><a class="btn" href="#b-${t.id}">${I.play}Latih tipe ini</a></p></div></details>`).join('')}</div></section>`).join('')}`;
+}
+function stepper() {
+  const f = flow, t = T[f.ids[f.ti]];
+  const sub = [...(f.hasMat ? [['mat', 'Materi']] : []), ['learn', 'Contoh + cara cepat'], ...Array.from({length: f.total || triesFor(t)}, (_, i) => ['try' + i, `Coba ${i + 1}`]), ['sum', 'Ringkasan']];
+  const cur = f.step === 'try' ? 'try' + f.k : f.step;
+  const ci = sub.findIndex(s => s[0] === cur);
+  return `<div class="steps">${f.ids.map((id, i) => `<span class="st ${i === f.ti ? 'on' : i < f.ti ? 'ok' : ''}"><i>${i < f.ti ? '✓' : i + 1}</i>${T[id].n}</span>`).join('')}</div>
+    <div class="sub3">${sub.map((s, i) => `<span class="${i === ci ? 'on' : i < ci ? 'ok' : ''}">${i < ci ? '✓ ' : ''}${s[1]}</span>`).join('<span>›</span>')}</div>`;
+}
+function bindOpts(fn) { main.querySelectorAll('.opt').forEach(b => b.onclick = () => fn(+b.dataset.i)); }
+function setKeys(fn) { keyH = fn; }
+addEventListener('keydown', e => { if (!keyH || e.target.tagName === 'INPUT') return; keyH(e); });
+function render() {
+  clearInterval(tick); setKeys(null);
+  const f = flow, t = T[f.ids[f.ti]], G2 = GROUPS[t.g];
+  if (f.step === 'mat') {
+    const m = MATERI[t.id];
+    main.innerHTML = `${stepper()}
+    <section class="card mat"><div class="kick"><span class="pill ${G2.c}">${G2.n}</span>${t.baru ? '<span class="pill p">Baru 2026</span>' : ''}<span class="target">${I.doc}Materi singkat · ±${m.w} menit baca</span><h2>Materi: ${t.n}</h2></div>
+      ${CHEAT.includes(t.id) ? '<p class="note" style="font-size:15px;margin:0 0 8px">Tipe ini bukan andalan lu. Baca sekilas aja, fokus ke bagian "kalau kepepet".</p>' : ''}${matBody(t.id)}</section>
+    <div class="navbar"><span class="kbd">Materi muncul sampai tipe ini lu kuasai (80% benar dari 10 soal terakhir).</span><button class="btn lg" id="go">Udah paham, lihat contoh soal ${I.arrow}</button></div>`;
+    $('#go').onclick = () => { f.step = 'learn'; render(); };
+    setKeys(e => { if (e.key === 'Enter') $('#go').click(); });
+  } else if (f.step === 'learn') {
+    const ws = weakSub(t.id), q = f.ex || (f.ex = genFor(t, ws));
+    main.innerHTML = `${stepper()}
+    <section class="card lesson"><div class="lq"><div class="kick"><span class="pill ${G2.c}">${G2.n}</span>${t.baru ? '<span class="pill p">Baru 2026</span>' : ''}${tgtTag(t)}<h2>Contoh soal: ${t.n}</h2>${q.subN ? `<span class="pill b">Jenis: ${q.subN}${ws === q.sub ? ' · paling sering lu salahin' : ''}</span>` : ''}${hasLv(t) ? `<span class="pill">Level ${q.lv} · ${LVN[q.lv]}</span>` : ''}</div>${qHTML(q)}${optsHTML(q, true, -1)}</div>
+      <div class="le"><h3>${I.bolt}Jurus cepat</h3><ul class="jurus">${t.j.map(x => `<li>${x}</li>`).join('')}</ul>${t.k ? `<h3 style="color:var(--amber)">${I.clock}Jurus kepepet</h3><ul class="jurus">${t.k.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<h3>${I.check}Cara ngerjain contoh ini</h3><div class="how">${q.e}</div></div></section>
+    <div class="navbar"><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="other">${I.redo}Contoh lain</button>${MATERI[t.id] ? `<button class="btn ghost" id="bmat">${I.doc}${f.hasMat ? 'Balik ke materi' : 'Baca materi'}</button>` : ''}</span><button class="btn lg" id="go">Coba kerjakan ${I.arrow}</button></div>`;
+    $('#other').onclick = () => { f.ex = null; render(); };
+    if ($('#bmat')) $('#bmat').onclick = () => { f.hasMat = true; f.step = 'mat'; render(); };
+    $('#go').onclick = () => { f.step = 'try'; f.k = 0; f.res = []; f.rem = null; f.total = triesFor(t); render(); };
+    setKeys(e => { if (e.key === 'Enter') $('#go').click(); });
+  } else if (f.step === 'try') {
+    const q = genFor(t, f.rem ? f.rem.sub : null), t0 = Date.now(), TG = tgtFor(t); let done = false;
+    main.innerHTML = `${stepper()}
+    <div class="navbar"><span class="kbd">Soal ${f.k + 1} dari ${f.total} · ${t.n} · tekan A–E di keyboard juga bisa ${q.subN ? `<span class="pill b">${q.subN}</span>` : ''} ${hasLv(t) ? `<span class="pill">Level ${q.lv} · ${LVN[q.lv]}</span>` : ''} ${f.rem ? `<span class="pill a">Soal tambahan</span>` : ''}</span>
+      <div class="timer" id="tm">${I.clock}<b id="tms">${TG}</b><span id="tml">detik tersisa dari target</span><div class="tb"><i id="tmb" style="width:100%"></i></div></div></div>
+    <section class="card lesson"><div class="lq">${qHTML(q)}${optsHTML(q, false)}</div>
+      <div class="le" id="fb"><h3>${I.target}Target ${TG} detik</h3><p class="note" style="font-size:15px">Kerjakan pakai jurus cepat tadi. Kalau timer habis, tebak jawaban paling masuk akal lalu lanjut. Di ujian, soal yang dikosongkan pasti 0.</p><ul class="jurus" style="margin-top:14px">${t.j.map(x => `<li>${x}</li>`).join('')}</ul></div></section>`;
+    tick = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000), left = TG - s, el = $('#tm'); if (!el) return clearInterval(tick);
+      el.classList.toggle('late', left < 0); $('#tms').textContent = left >= 0 ? left : '+' + (-left); $('#tml').textContent = left >= 0 ? 'detik tersisa dari target' : 'detik lewat target'; $('#tmb').style.width = Math.max(0, left / TG * 100) + '%'; }, 1000);
+    const answer = k => { if (done) return; done = true; clearInterval(tick);
+      const ms = Date.now() - t0, ok = k === q.a, pts = q.tkp ? q.scores[k] : ok ? 5 : 0, sec = Math.round(ms / 1000);
+      f.res.push({ok, pts, ms}); const s = st(t.id); s.n++; s.c += ok ? 1 : 0; s.pts += q.tkp ? pts : 0; s.ms += ms; s.last = [...(s.last || []), q.tkp ? pts / 5 : ok ? 1 : 0].slice(-10); if (q.tkp ? pts < 5 : !ok) addRev(t.id, q);
+      // ===== adaptif =====
+      if (s.lv == null) s.lv = lvOf(t.id);
+      const good = q.tkp ? pts === 5 : ok, bad = q.tkp ? pts <= 3 : !ok, N = CHEAT.includes(t.id) ? 3 : 5, cap = triesFor(t) + 10;
+      if (q.sub != null) { s.subs = s.subs || {}; const x = s.subs[q.sub] || (s.subs[q.sub] = [0, 0]); x[0]++; x[1] += good ? 1 : 0; }
+      let adapt = '';
+      const nm = q.subN || t.n;
+      if (bad) { s.stk = 0;
+        if (!f.rem) { f.rem = {sub: q.sub, ok: 0, miss: 0}; f.total = Math.min(cap, Math.max(f.total, f.k + 1 + N));
+          adapt = `<div class="adapt r"><b>Kesalahan di jenis "${nm}".</b> Baca pembahasan di bawah pelan-pelan. ${Math.min(N, f.total - f.k - 1)} soal berikutnya khusus "${nm}" sampai lu benar 3x berturut-turut.</div>`; }
+        else { f.rem.miss++; f.rem.ok = 0; let down = false; if (hasLv(t) && s.lv > 1) { s.lv--; down = true; }
+          f.total = Math.min(cap, Math.max(f.total, f.k + 1 + N));
+          adapt = `<div class="adapt r"><b>Masih salah di "${nm}".</b> ${down ? `Level diturunin ke ${s.lv} (${LVN[s.lv]}) biar konsepnya kebangun dulu. ` : ''}Konsepnya gw jelasin ulang di bawah.</div>`
+            + (MATERI[t.id] ? `<details class="concept" open><summary>${I.doc}Konsep ${t.n} (dijelasin ulang)</summary>${matBody(t.id)}</details>` : ''); } }
+      else if (good) { s.stk = (s.stk || 0) + 1;
+        if (f.rem) { f.rem.ok++; if (f.rem.ok >= 3) { adapt += `<div class="adapt g"><b>3x benar berturut-turut di "${nm}"!</b> Soal tambahan selesai, lu udah ngerti.</div>`; f.rem = null; f.total = Math.max(triesFor(t), f.k + 1); } }
+        if (hasLv(t) && s.stk >= 3 && s.lv < 3) { s.lv++; s.stk = 0; adapt += `<div class="adapt g"><b>Naik ke level ${s.lv} (${LVN[s.lv]})!</b> Lu benar 3x berturut-turut, soal berikutnya lebih susah.</div>`; } }
+      main.querySelector('.lq ol').outerHTML = optsHTML(q, true, k);
+      const last = f.k + 1 >= f.total;
+      $('#fb').innerHTML = `<h3 class="${ok ? 'good' : 'bad'}">${q.tkp ? `${pts} dari 5 poin` : ok ? 'Benar!' : `Kurang tepat, jawabannya ${L[q.a]}`}</h3>${adapt}
+        <p style="margin:0 0 12px"><span class="pill ${sec <= TG ? 'g' : 'a'}">${sec} detik · ${sec <= TG ? 'sesuai target' : `lewat ${sec - TG} detik dari target`}</span></p>
+        <h3>${I.bolt}Cara cepatnya</h3><div class="how">${q.e}</div>${t.k ? `<h3 style="color:var(--amber);margin-top:14px">${I.clock}Kalau kepepet</h3><ul class="jurus">${t.k.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<p style="margin:18px 0 0"><button class="btn" id="nx">${last ? 'Lihat ringkasan' : 'Soal berikutnya'} ${I.arrow}</button></p>`;
+      $('#nx').onclick = () => { if (last) { f.step = 'sum'; } else f.k++; render(); }; $('#nx').focus();
+      setKeys(e => { if (e.key === 'Enter') { e.preventDefault(); $('#nx').click(); } });
+    };
+    bindOpts(answer);
+    setKeys(e => { const i = 'abcde'.indexOf(e.key.toLowerCase()); if (i >= 0 && i < q.opts.length) answer(i); });
+  } else if (f.step === 'sum') {
+    const c = f.res.filter(r => r.ok).length, ms = f.res.reduce((a, r) => a + r.ms, 0), sec = Math.round(ms / f.res.length / 1000);
+    if (!f.saved) { f.saved = true; S.sessions.push({t: Date.now(), ids: [t.id], n: f.res.length, c, pts: f.res.reduce((a, r) => a + r.pts, 0), ms}); if (S.sessions.length > 300) S.sessions.shift(); f.all.push({id: t.id, c, n: f.res.length, sec}); save(); }
+    const TG = tgtFor(t), good = c / f.res.length >= .67, fast = sec <= TG, last = f.ti + 1 >= f.ids.length;
+    main.innerHTML = `${stepper()}
+    <section class="card big"><div class="ic ${good && fast ? 'g' : good ? 'a' : 'r'}">${good && fast ? I.trophy : I.target}</div>
+      <h2>${t.n}: ${c} dari ${f.res.length} ${t.g === 'tkp' ? 'jawaban terbaik' : 'benar'}</h2>
+      <p>${good && fast ? 'Mantap, tepat dan cepat. Tipe ini tinggal dijaga.' : good ? `Jawabannya udah bener, tapi masih lambat. Rata-rata ${sec} detik, targetnya ${TG}. Latih jurus cepatnya lagi.` : 'Masih perlu latihan. Baca lagi jurus cepatnya, terus ulangi tipe ini.'}</p>
+      ${hasLv(t) || weakSub(t.id) != null ? `<p style="margin-top:-10px">${hasLv(t) ? `Level sekarang: <b>${lvOf(t.id)} · ${LVN[lvOf(t.id)]}</b>. ` : ''}${weakSub(t.id) != null ? `Jenis yang masih sering salah: <b>${subName(t, weakSub(t.id))}</b>. Contoh soal berikutnya bakal fokus ke situ.` : ''}</p>` : ''}<div class="mrow"><div><b>${c}/${f.res.length}</b><span>Benar</span></div><div><b class="${fast ? 'c-g' : 'c-a'}">${sec} dtk</b><span>Rata-rata per soal</span></div><div><b>${TG} dtk</b><span>Target</span></div></div>
+      <div class="acts"><button class="btn ghost" id="rep">${I.redo}Ulangi tipe ini</button><button class="btn lg" id="nx">${last ? 'Selesaikan sesi' : `Lanjut: ${T[f.ids[f.ti + 1]].n}`} ${I.arrow}</button></div></section>`;
+    $('#rep').onclick = () => { f.step = 'learn'; f.ex = null; f.saved = false; f.rem = null; f.total = triesFor(t); render(); };
+    $('#nx').onclick = () => { if (last) f.step = 'end'; else { f.ti++; enterType(f); } render(); };
+    setKeys(e => { if (e.key === 'Enter') $('#nx').click(); });
+  } else {
+    const c = f.all.reduce((a, x) => a + x.c, 0), n = f.all.reduce((a, x) => a + x.n, 0);
+    main.innerHTML = `<section class="card big"><div class="ic g">${I.trophy}</div><h2>Sesi selesai: ${c} dari ${n} benar</h2><p>Progres udah kesimpen. Dashboard bakal milih tipe soal berikutnya yang paling perlu dilatih.</p>${readiness() ? '<div id="rdy" style="text-align:left;margin:0 0 22px"></div>' : ''}
+      <div class="mrow">${f.all.map(x => `<div><b>${x.c}/${x.n}</b><span>${T[x.id].n} · ${x.sec} dtk</span></div>`).join('')}</div>
+      <div class="acts"><a class="btn ghost" href="#dashboard">${I.home}Ke dashboard</a><button class="btn lg" id="more">${I.play}Sesi berikutnya</button></div></section>`;
+    $('#more').onclick = () => startFlow(pickPlan());
+    if ($('#rdy')) { $('#rdy').innerHTML = readyCard(); bindReady(); }
+    flow = null;
+  }
+  window.scrollTo(0, 0);
+}
+
+// ===== ULANG SOAL SALAH =====
+const DAY = 864e5;
+const shuf = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plain = s => String(s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const revDue = () => (S.rev || []).filter(r => r.due <= Date.now());
+function addRev(id, q) {
+  if (!STRONG.includes(id)) return;
+  S.rev = S.rev || [];
+  const key = id + '|' + plain(q.q).slice(0, 160);
+  const old = S.rev.find(r => r.key === key);
+  if (old) { old.ok = 0; old.due = Date.now() + DAY; return; }
+  S.rev.push({key, id, q: q.q, fig: q.fig || '', opts: q.opts, a: q.a, e: q.e, tkp: q.tkp ? 1 : 0, sc: q.scores || null, ok: 0, due: Date.now() + DAY, t: Date.now()});
+  if (S.rev.length > 80) S.rev.shift();
+}
+const dueLabel = t => t <= Date.now() ? '<span class="pill r">Hari ini</span>' : new Date(t).toLocaleDateString('id-ID', {weekday: 'short', day: 'numeric', month: 'short'});
+function revPage() {
+  const all = S.rev || [], due = revDue();
+  main.innerHTML = `<section class="card"><div class="hd"><div><h2>Ulang soal yang pernah salah</h2><p class="note" style="font-size:14px">Soal TKP, TWK, dan TIU verbal yang lu salahin (atau TKP yang belum dapat 5 poin) otomatis masuk sini. Muncul lagi besok, lalu 3 hari kemudian. Benar 2x berturut-turut = lulus dan keluar dari daftar. Soal hitungan dan gambar gak masuk, karena strateginya cukup jurus kepepet.</p></div></div>
+    <div class="mrow" style="margin:0 0 18px;max-width:none"><div><b class="c-r">${due.length}</b><span>Jatuh tempo hari ini</span></div><div><b>${all.length}</b><span>Total di daftar</span></div><div><b class="c-g">${S.revDone || 0}</b><span>Udah lulus</span></div></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn lg" id="rvd" ${due.length ? '' : 'disabled'}>${I.play}Ulang yang jatuh tempo (${due.length})</button><button class="btn ghost" id="rva" ${all.length ? '' : 'disabled'}>${I.redo}Ulang semua sekarang (${all.length})</button></div></section>
+  <section class="card"><div class="hd"><h2>Daftar soal</h2></div>
+    ${all.length ? `<div class="scroll"><table><thead><tr><th>Tipe</th><th>Soal</th><th>Jadwal ulang</th><th>Benar beruntun</th></tr></thead><tbody>${all.slice().sort((a, b) => a.due - b.due).map(r => `<tr><td><span class="pill ${GROUPS[T[r.id].g].c}">${GROUPS[T[r.id].g].n}</span> ${T[r.id].n}</td><td>${esc(plain(r.q).slice(0, 110))}${plain(r.q).length > 110 ? '…' : ''}</td><td>${dueLabel(r.due)}</td><td>${r.ok}/2</td></tr>`).join('')}</tbody></table></div>` : '<p class="note">Belum ada soal salah. Mantap, atau lu belum mulai latihan.</p>'}</section>`;
+  $('#rvd').onclick = () => startRev(due);
+  $('#rva').onclick = () => startRev(all);
+}
+let rv = null;
+function startRev(list) { rv = {list: shuf(list.map(r => r.key)), k: 0, c: 0, n: 0}; revStep(); }
+function revStep() {
+  setKeys(null);
+  if (rv.k >= rv.list.length) {
+    main.innerHTML = `<section class="card big"><div class="ic ${rv.c === rv.n ? 'g' : 'a'}">${rv.c === rv.n ? I.trophy : I.target}</div><h2>Ulang selesai: ${rv.c} dari ${rv.n} benar</h2>
+      <p>Yang benar dijadwalkan ulang 3 hari lagi (atau lulus kalau udah benar 2x). Yang salah muncul lagi besok.</p>
+      <div class="acts"><a class="btn ghost" href="#dashboard">${I.home}Ke dashboard</a><a class="btn lg" href="#belajar">${I.play}Lanjut sesi belajar</a></div></section>`;
+    rv = null; return window.scrollTo(0, 0);
+  }
+  const r = (S.rev || []).find(x => x.key === rv.list[rv.k]); if (!r) { rv.k++; return revStep(); }
+  const t = T[r.id], ord = shuf(r.opts.map((_, i) => i));
+  const q = {q: r.q, fig: r.fig, opts: ord.map(i => r.opts[i]), a: ord.indexOf(r.a), e: r.e, tkp: !!r.tkp, scores: r.sc ? ord.map(i => r.sc[i]) : null};
+  let done = false;
+  main.innerHTML = `<div class="navbar"><span class="kbd">Ulang soal ${rv.k + 1} dari ${rv.list.length} · ${t.n} · tekan A–E</span><span class="pill b" style="font-size:13px">Benar beruntun ${r.ok}/2</span></div>
+    <section class="card lesson"><div class="lq">${qHTML(q)}${optsHTML(q, false)}</div>
+      <div class="le" id="fb"><h3>${I.redo}Soal ini pernah lu salahin</h3><p class="note" style="font-size:15px;margin-bottom:12px">Pelan-pelan aja, ingat jurusnya:</p><ul class="jurus">${t.j.map(x => `<li>${x}</li>`).join('')}</ul></div></section>`;
+  const answer = k => { if (done) return; done = true;
+    const ok = q.tkp ? q.scores[k] === 5 : k === q.a; rv.n++;
+    let msg;
+    if (ok) { r.ok++; rv.c++; if (r.ok >= 2) { S.rev = S.rev.filter(x => x !== r); S.revDone = (S.revDone || 0) + 1; msg = 'Lulus! Soal ini keluar dari daftar.'; } else { r.due = Date.now() + 3 * DAY; msg = 'Muncul sekali lagi 3 hari lagi buat memastikan.'; } }
+    else { r.ok = 0; r.due = Date.now() + DAY; msg = 'Muncul lagi besok.'; }
+    save();
+    main.querySelector('.lq ol').outerHTML = optsHTML(q, true, k);
+    const last = rv.k + 1 >= rv.list.length;
+    $('#fb').innerHTML = `<h3 class="${ok ? 'good' : 'bad'}">${q.tkp ? `${q.scores[k]} dari 5 poin` : ok ? 'Benar!' : `Masih salah, jawabannya ${L[q.a]}`}</h3><p style="margin:0 0 12px"><span class="pill ${ok ? 'g' : 'a'}">${msg}</span></p>
+      <h3>${I.bolt}Cara cepatnya</h3><div class="how">${q.e}</div><p style="margin:18px 0 0"><button class="btn" id="nx">${last ? 'Selesai' : 'Soal berikutnya'} ${I.arrow}</button></p>`;
+    $('#nx').onclick = () => { rv.k++; revStep(); }; $('#nx').focus();
+    setKeys(e => { if (e.key === 'Enter') { e.preventDefault(); $('#nx').click(); } });
+  };
+  bindOpts(answer);
+  setKeys(e => { const i = 'abcde'.indexOf(e.key.toLowerCase()); if (i >= 0 && i < q.opts.length) answer(i); });
+  window.scrollTo(0, 0);
+}
+
+// ===== SIMULASI TRYOUT =====
+const FULLMIX = {'twk-nas':6,'twk-int':6,'twk-bn':6,'twk-4k':6,'twk-bi':6,'tiu-sil':5,'tiu-ind':5,'tiu-ana':4,'tiu-hit':4,'tiu-der':4,'tiu-pk':4,'tiu-cer':3,'tiu-ser':2,'tiu-anf':2,'tiu-mat':2,'tkp-pel':8,'tkp-jej':7,'tkp-sos':8,'tkp-tik':7,'tkp-pro':8,'tkp-rad':7};
+const partMix = g => Object.fromEntries(Object.entries(FULLMIX).filter(([id]) => T[id].g === g));
+const SIMS = {full: {n: 'Simulasi SKD lengkap', d: '110 soal · 100 menit · sama persis dengan ujian', min: 100, mix: FULLMIX, gs: ['twk', 'tiu', 'tkp']},
+  twk: {n: 'Mini simulasi TWK', d: '30 soal · 27 menit', min: 27, mix: partMix('twk'), gs: ['twk']},
+  tiu: {n: 'Mini simulasi TIU', d: '35 soal · 32 menit', min: 32, mix: partMix('tiu'), gs: ['tiu']},
+  tkp: {n: 'Mini simulasi TKP', d: '45 soal · 41 menit', min: 41, mix: partMix('tkp'), gs: ['tkp']}};
+let SM = null, SMres = null;
+const simSave = () => { try { localStorage.setItem('cpns_sim', JSON.stringify(SM)); } catch (e) {} };
+const simLoad = () => { try { return JSON.parse(localStorage.getItem('cpns_sim') || 'null'); } catch (e) { return null; } };
+const mmss = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function simPage() {
+  const saved = simLoad(), hist = (S.sims || []).slice(-8).reverse();
+  main.innerHTML = `${saved ? `<section class="card" style="border-color:var(--amber)"><div class="hd"><div><h2>Ada simulasi yang belum selesai</h2><p class="note">${SIMS[saved.kind].n} · sisa waktu ${mmss((saved.end - Date.now()) / 1000)} · ${saved.ans.filter(x => x >= 0).length} soal terjawab</p></div></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="sres">${I.play}Lanjutkan</button><button class="btn ghost" id="sdel">Buang dan mulai baru</button></div></section>` : ''}
+  <section class="card"><div class="hd"><div><h2>Simulasi tryout</h2><p class="note" style="font-size:14px">Kayak ujian asli: soal campur, jawaban baru keluar di akhir, waktu jalan terus. Hasilnya dibandingin sama batas lulus. Soal yang salah otomatis masuk "Ulang soal salah".</p></div></div>
+    <div class="focus">${Object.entries(SIMS).map(([k, s]) => `<button class="fi" data-sim="${k}"><span class="ic ${k === 'full' ? 'b' : GROUPS[k].c}">${k === 'full' ? I.clip : GI[k]}</span><span><b>${s.n}</b><span>${s.d}</span></span><span class="go">Mulai →</span></button>`).join('')}</div>
+    <p class="note" style="margin-top:12px">Saran: minggu 1–3 pakai mini simulasi pas hari sibuk. Minggu 4 lakukan simulasi lengkap 2–3 kali.</p></section>
+  <section class="card"><div class="hd"><h2>Riwayat simulasi</h2></div>
+    ${hist.length ? `<div class="scroll"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Waktu</th><th></th></tr></thead><tbody>${hist.map(h => { const sm = SIMS[h.kind];
+      const cell = g => sm.gs.includes(g) ? `<td class="${h[g] < GROUPS[g].pg ? 'c-r' : 'c-g'}"><b>${h[g]}</b></td>` : '<td>–</td>';
+      return `<tr><td>${new Date(h.t).toLocaleDateString('id-ID', {day: 'numeric', month: 'short'})}</td><td>${sm.n}</td>${cell('twk')}${cell('tiu')}${cell('tkp')}<td><b>${sm.gs.reduce((a, g) => a + h[g], 0)}</b></td><td>${mmss(h.used)}</td><td>${h.per ? `<a class="lnk" href="#analisis-${(S.sims || []).indexOf(h)}">Analisis →</a>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="note">Belum ada simulasi.</p>'}</section>`;
+  main.querySelectorAll('[data-sim]').forEach(b => b.onclick = () => simStart(b.dataset.sim));
+  if (pendingSim && !saved) { const k = pendingSim; pendingSim = null; return simStart(k); } pendingSim = null;
+  if (saved) { $('#sres').onclick = () => { SM = saved; SM.t0 = Date.now(); simRun(); }; $('#sdel').onclick = () => { localStorage.removeItem('cpns_sim'); simPage(); }; }
+}
+function simStart(kind) {
+  const sm = SIMS[kind], qs = [];
+  for (const g of ['twk', 'tiu', 'tkp']) {
+    const part = [];
+    Object.entries(sm.mix).filter(([id]) => T[id].g === g).forEach(([id, n]) => { for (let i = 0; i < n; i++) part.push({id, ...T[id].gen(), ms: 0}); });
+    qs.push(...shuf(part));
+  }
+  SM = {kind, end: Date.now() + sm.min * 60e3, start: Date.now(), qs, ans: qs.map(() => -1), rag: qs.map(() => 0), cur: 0, t0: Date.now()};
+  simSave(); simRun();
+}
+function simAcc() { const q = SM.qs[SM.cur]; q.ms += Date.now() - SM.t0; SM.t0 = Date.now(); }
+function simGo(i) { if (i < 0 || i >= SM.qs.length) return; simAcc(); SM.cur = i; simSave(); simRun(); window.scrollTo(0, 0); }
+function simRun() {
+  clearInterval(tick);
+  const s = SM, q = s.qs[s.cur], g = T[q.id].g, sm = SIMS[s.kind];
+  if (Date.now() >= s.end) return simFinish();
+  let confirmOpen = false;
+  const navGrid = sm.gs.map(gg => { const idx = s.qs.map((x, i) => T[x.id].g === gg ? i : -1).filter(i => i >= 0);
+    return `<div class="ng"><b>${GROUPS[gg].n}</b><div class="nav10">${idx.map(i => `<button data-go="${i}" class="${s.ans[i] >= 0 ? 'ans' : ''} ${s.rag[i] ? 'rag' : ''} ${i === s.cur ? 'cur' : ''}">${i + 1}</button>`).join('')}</div></div>`; }).join('');
+  main.innerHTML = `<div class="sim"><section class="card"><div class="kick"><span class="pill ${GROUPS[g].c}">${GROUPS[g].n}</span><b>Soal ${s.cur + 1} dari ${s.qs.length}</b>${s.rag[s.cur] ? '<span class="pill a">Ragu-ragu</span>' : ''}</div>
+      ${qHTML(q)}<ol class="opts ${q.figOpts ? 'figs' : ''}">${q.opts.map((o, i) => `<li><button class="opt ${s.ans[s.cur] === i ? 'sel' : ''}" data-i="${i}"><span class="lt">${L[i]}</span><span class="tx">${o}</span></button></li>`).join('')}</ol>
+      <div class="navbar" style="margin-top:20px"><button class="btn ghost" id="sprev" ${s.cur ? '' : 'disabled'}>‹ Sebelumnya</button><button class="btn ghost" id="srag" style="${s.rag[s.cur] ? 'box-shadow:inset 0 0 0 2px var(--amber);color:var(--amber)' : ''}">Ragu-ragu</button><button class="btn" id="snext" ${s.cur + 1 < s.qs.length ? '' : 'disabled'}>Berikutnya ›</button></div>
+      <p class="kbd" style="margin:12px 0 0">Keyboard: A–E pilih jawaban, ← → pindah soal, R tandai ragu.</p></section>
+    <aside class="card simside"><div class="timer" style="justify-content:center">${I.clock}<b id="stm">${mmss((s.end - Date.now()) / 1000)}</b><span>sisa waktu</span></div>
+      <p class="note" style="text-align:center">${s.ans.filter(x => x >= 0).length} dari ${s.qs.length} terjawab</p>
+      ${navGrid}
+      <p class="note"><span class="dot ans"></span>Terjawab <span class="dot rag"></span>Ragu-ragu</p>
+      <div id="sfin"><button class="btn" style="width:100%" id="sdone">Selesai & lihat nilai</button></div></aside></div>`;
+  const pickAns = i => { s.ans[s.cur] = s.ans[s.cur] === i ? -1 : i; simSave(); const y = window.scrollY; simRun(); window.scrollTo(0, y); };
+  bindOpts(pickAns);
+  main.querySelectorAll('[data-go]').forEach(b => b.onclick = () => simGo(+b.dataset.go));
+  $('#sprev').onclick = () => simGo(s.cur - 1); $('#snext').onclick = () => simGo(s.cur + 1);
+  $('#srag').onclick = () => { s.rag[s.cur] = s.rag[s.cur] ? 0 : 1; simSave(); const y = window.scrollY; simRun(); window.scrollTo(0, y); };
+  $('#sdone').onclick = () => { const left = s.ans.filter(x => x < 0).length;
+    $('#sfin').innerHTML = `<p style="margin:0 0 10px;font-weight:600">${left ? `Masih ada <span class="c-r">${left} soal kosong</span>. Di ujian, soal kosong = 0, jadi mending ditebak.` : 'Semua soal udah terjawab.'} Yakin selesai?</p><div style="display:flex;gap:8px"><button class="btn ghost" id="sno" style="flex:1">Kembali</button><button class="btn" id="syes" style="flex:1">Ya, selesai</button></div>`;
+    $('#sno').onclick = () => simRun(); $('#syes').onclick = () => simFinish(); };
+  tick = setInterval(() => { const left = (s.end - Date.now()) / 1000; const el = $('#stm'); if (left <= 0) return simFinish(); if (el) el.textContent = mmss(left); $('#ttl').textContent = `${sm.n} · ${mmss(left)}`; }, 1000);
+  $('#ttl').textContent = `${sm.n} · ${mmss((s.end - Date.now()) / 1000)}`;
+  setKeys(e => { const k = e.key.toLowerCase(), i = 'abcde'.indexOf(k);
+    if (i >= 0 && i < q.opts.length) pickAns(i); else if (e.key === 'ArrowRight') simGo(s.cur + 1); else if (e.key === 'ArrowLeft') simGo(s.cur - 1); else if (k === 'r') $('#srag').click(); });
+}
+function simFinish() {
+  clearInterval(tick); setKeys(null);
+  const s = SM; if (!s) return;
+  if (Date.now() < s.end) simAcc();
+  const sc = {twk: 0, tiu: 0, tkp: 0}, per = {};
+  s.qs.forEach((q, i) => { const k = s.ans[i], g = T[q.id].g, ok = k === q.a, pts = k < 0 ? 0 : q.tkp ? q.scores[k] : ok ? 5 : 0;
+    sc[g] += pts; const p = per[q.id] || (per[q.id] = {n: 0, c: 0}); p.n++; p.c += q.tkp ? (pts === 5 ? 1 : 0) : ok ? 1 : 0;
+    if (k >= 0) { const x = st(q.id); x.n++; x.c += ok ? 1 : 0; x.pts += q.tkp ? pts : 0; x.ms += q.ms; x.last = [...(x.last || []), q.tkp ? pts / 5 : ok ? 1 : 0].slice(-10); }
+    if (q.tkp ? pts < 5 : !ok) addRev(q.id, q); });
+  const used = Math.round((Math.min(Date.now(), s.end) - s.start) / 1000), sm = SIMS[s.kind];
+  const msG = {}, rag = [0, 0]; let cheatMs = 0;
+  s.qs.forEach((q, i) => { const g = T[q.id].g; msG[g] = (msG[g] || 0) + q.ms; if (CHEAT.includes(q.id)) cheatMs += q.ms;
+    if (s.rag[i]) { rag[0]++; if (q.tkp ? s.ans[i] >= 0 && q.scores[s.ans[i]] === 5 : s.ans[i] === q.a) rag[1]++; } });
+  const entry = {t: Date.now(), kind: s.kind, ...sc, used, per: Object.fromEntries(Object.entries(per).map(([id, p]) => [id, [p.n, p.c]])), ms: msG, cheatMs, kosong: s.ans.filter(x => x < 0).length, rag};
+  S.sims = S.sims || []; S.sims.push(entry); if (S.sims.length > 50) S.sims.shift(); S.simSnooze = 0;
+  if (s.kind === 'full') S.tryouts.push({t: Date.now(), name: 'Simulasi web', twk: sc.twk, tiu: sc.tiu, tkp: sc.tkp});
+  const nAns = s.ans.filter(x => x >= 0).length, nOk = s.qs.filter((q, i) => q.tkp ? s.ans[i] >= 0 && q.scores[s.ans[i]] === 5 : s.ans[i] === q.a).length;
+  S.sessions.push({t: Date.now(), ids: ['sim'], name: sm.n, n: s.qs.length, c: nOk, pts: sc.tkp, ms: used * 1000}); if (S.sessions.length > 300) S.sessions.shift();
+  save(); localStorage.removeItem('cpns_sim');
+  SMres = {s, sc, per, used, nAns, entry}; SM = null; location.hash = 'hasil';
+}
+function simResult(all) {
+  if (!SMres) { location.hash = 'simulasi'; return; }
+  const {s, sc, per, used, nAns} = SMres, sm = SIMS[s.kind];
+  const tot = sm.gs.reduce((a, g) => a + sc[g], 0), max = sm.gs.reduce((a, g) => a + GROUPS[g].max, 0), lulus = sm.gs.every(g => sc[g] >= GROUPS[g].pg);
+  const wrong = s.qs.map((q, i) => i).filter(i => all || (s.qs[i].tkp ? !(s.ans[i] >= 0 && s.qs[i].scores[s.ans[i]] === 5) : s.ans[i] !== s.qs[i].a));
+  main.innerHTML = `<section class="card big"><div class="ic ${lulus ? 'g' : 'r'}">${lulus ? I.trophy : I.target}</div><h2>${sm.n}: ${tot} / ${max}</h2>
+    <p>${lulus ? 'Lolos semua batas lulus. ' : 'Belum lolos semua batas lulus. '}${s.kind === 'full' ? (tot >= 410 ? 'Udah di atas target 410, pertahankan!' : `Target lu 410, kurang ${410 - tot} lagi.`) : ''} Waktu terpakai ${mmss(used)} dari ${sm.min}:00 · ${nAns}/${s.qs.length} soal dijawab.</p>
+    <div style="max-width:560px;margin:0 auto 24px;text-align:left">${sm.gs.map(g => { const G2 = GROUPS[g], v = sc[g];
+      return `<div class="gauge"><div class="t">${G2.n} <span class="${v < G2.pg ? 'c-r' : 'c-g'}">${v} / ${G2.max} · batas ${G2.pg}</span></div><div class="bar"><i style="width:${v / G2.max * 100}%" class="${v < G2.pg ? 'low' : ''}"></i><s style="left:${G2.pg / G2.max * 100}%"></s></div></div>`; }).join('')}</div>
+    <div class="acts"><a class="btn ghost" href="#simulasi">${I.redo}Simulasi lagi</a>${(S.rev || []).length ? `<a class="btn ghost" href="#ulang">${I.redo}Ulang soal salah</a>` : ''}<a class="btn" href="#dashboard">${I.home}Ke dashboard</a></div></section>
+  ${analysis(SMres.entry).html}
+  <section class="card"><div class="hd"><h2>Hasil per tipe soal</h2></div><div class="scroll"><table><thead><tr><th>Tipe</th><th>Benar</th><th>Ketepatan</th></tr></thead><tbody>${Object.entries(per).sort((x, y) => EXAM.indexOf(T[x[0]]) - EXAM.indexOf(T[y[0]])).map(([id, p]) => `<tr><td><span class="pill ${GROUPS[T[id].g].c}">${GROUPS[T[id].g].n}</span> <b>${T[id].n}</b>${CHEAT.includes(id) ? ' <span class="pill a">kepepet</span>' : ''}</td><td>${p.c}/${p.n}</td><td><span class="pill ${p.c / p.n >= .8 ? 'g' : p.c / p.n >= .5 ? 'a' : 'r'}">${Math.round(p.c / p.n * 100)}%</span></td></tr>`).join('')}</tbody></table></div>
+    <p class="note">Untuk TKP, "benar" = dapat 5 poin.</p></section>
+  <section class="card"><div class="hd"><h2>Pembahasan ${all ? 'semua soal' : `soal yang salah atau kosong (${wrong.length})`}</h2><button class="lnk" id="sall">${all ? 'Tampilkan yang salah saja' : 'Tampilkan semua soal'}</button></div>
+    <div class="pemb">${wrong.map(i => { const q = s.qs[i], k = s.ans[i];
+      return `<div class="pb"><div class="kick" style="margin-bottom:8px"><span class="pill ${GROUPS[T[q.id].g].c}">${GROUPS[T[q.id].g].n}</span><b>No. ${i + 1} · ${T[q.id].n}</b>${k < 0 ? '<span class="pill r">Kosong</span>' : q.tkp ? `<span class="pill ${q.scores[k] === 5 ? 'g' : 'a'}">${q.scores[k]} poin</span>` : ''}</div>${qHTML(q)}${optsHTML(q, true, k)}<div class="how" style="margin-top:12px">${q.e}</div></div>`; }).join('') || '<p class="note">Gak ada yang salah. Keren!</p>'}</div></section>`;
+  $('#sall').onclick = () => simResult(!all); bindAnalysis(analysis(SMres.entry));
+  $('#ttl').textContent = 'Hasil simulasi';
+}
+
+// ===== KARTU HAFALAN =====
+const CINT = [0, 1, 2, 4, 8, 16];
+const cardList = () => Object.entries(window.CARDS || {}).flatMap(([d, D]) => D.c.map((c, i) => ({id: d + i, d, f: c[0], b: c[1]})));
+const cst = id => (S.cards || {})[id];
+const newToday = () => S.cardNew && S.cardNew.d === new Date().toDateString() ? S.cardNew.n : 0;
+function cardQueue(deck) {
+  const all = cardList().filter(c => !deck || c.d === deck), now = Date.now();
+  const due = shuf(all.filter(c => cst(c.id) && cst(c.id)[1] <= now)), fresh = all.filter(c => !cst(c.id));
+  if (deck) { const q = [...due, ...fresh].slice(0, 20); return q.length ? q : shuf(all).slice(0, 15); }
+  return [...due, ...fresh.slice(0, Math.max(0, 20 - newToday()))];
+}
+function hafalPage() {
+  S.cards = S.cards || {};
+  const q = cardQueue();
+  main.innerHTML = `<section class="card"><div class="hd"><div><h2>Kartu hafalan TWK</h2><p class="note" style="font-size:14px">15–30 menit sehari. Baca pertanyaannya, coba jawab di kepala, baru balik kartunya. Kartu yang udah hafal muncul lagi makin jarang (1, 2, 4, 8, 16 hari), yang belum hafal diulang terus. Maksimal 20 kartu baru per hari biar gak kebanyakan.</p></div></div>
+    <button class="btn lg" id="hgo" ${q.length ? '' : 'disabled'}>${I.play}${q.length ? `Mulai hafalan hari ini (${q.length} kartu)` : 'Hafalan hari ini udah beres'}</button></section>
+  <section class="card"><div class="hd"><h2>Dek kartu</h2></div><div class="focus">${Object.entries(CARDS).map(([d, D]) => { const n = D.c.length, h = D.c.filter((_, i) => (cst(d + i)?.[0] || 0) >= 3).length, seen = D.c.filter((_, i) => cst(d + i)).length;
+    return `<button class="fi" data-deck="${d}"><span class="ic b">${I.doc}</span><span style="flex:1"><b>${D.n}</b><span>${n} kartu · ${seen} pernah dilihat · ${h} udah hafal</span><span class="mini" style="margin-top:6px"><i style="width:${h / n * 100}%"></i></span></span><span class="go">Latih dek →</span></button>`; }).join('')}</div>
+    <p class="note" style="margin-top:12px">"Udah hafal" = dijawab benar minimal 3x di hari yang berbeda.</p></section>`;
+  $('#hgo').onclick = () => cardStart(q);
+  main.querySelectorAll('[data-deck]').forEach(b => b.onclick = () => cardStart(cardQueue(b.dataset.deck)));
+}
+let hs = null;
+function cardStart(q) { hs = {q: q.slice(), k: 0, ok: 0, no: 0, again: {}}; cardStep(); }
+function cardStep() {
+  setKeys(null);
+  if (hs.k >= hs.q.length) {
+    main.innerHTML = `<section class="card big"><div class="ic g">${I.trophy}</div><h2>Hafalan selesai</h2><p>${hs.ok} kartu dijawab hafal, ${hs.no} kali masih lupa. Kartu yang lupa bakal muncul lagi besok.</p>
+      <div class="acts"><a class="btn ghost" href="#hafalan">${I.redo}Ke daftar dek</a><a class="btn lg" href="#belajar">${I.play}Lanjut sesi belajar</a></div></section>`;
+    hs = null; return window.scrollTo(0, 0);
+  }
+  const c = hs.q[hs.k], b = cst(c.id), baku = c.d === 'baku';
+  const front = baku ? `Mana yang baku?<br><b style="font-size:26px">${esc(Math.random() < .5 ? c.f : c.f.split(' / ').reverse().join(' / '))}</b>` : esc(c.f);
+  main.innerHTML = `<div class="navbar"><span class="kbd">Kartu ${hs.k + 1} dari ${hs.q.length} · ${CARDS[c.d].n}</span><span class="kbd">Spasi = balik · 1 = belum hafal · 2 = udah hafal</span></div>
+    <section class="card flash"><span class="pill ${b ? 'b' : 'p'}">${b ? `Ulangan ke-${b[0] + 1}` : 'Kartu baru'}</span><p class="ff">${front}</p><div id="fbk" hidden><hr><p class="fbb">${esc(c.b)}</p></div>
+      <div class="acts" id="fa"><button class="btn lg" id="flip">Lihat jawaban</button></div></section>`;
+  const grade = ok => {
+    const box = b ? b[0] : 0, wasNew = !b;
+    if (ok) { const nb = Math.min(box + 1, 5); S.cards[c.id] = [nb, Date.now() + CINT[nb] * DAY - 36e5]; hs.ok++; }
+    else { S.cards[c.id] = [0, Date.now()]; hs.no++; if ((hs.again[c.id] = (hs.again[c.id] || 0) + 1) <= 2) hs.q.splice(Math.min(hs.k + 4, hs.q.length), 0, c); }
+    if (wasNew) S.cardNew = {d: new Date().toDateString(), n: newToday() + 1};
+    save(); hs.k++; cardStep();
+  };
+  const flip = () => { $('#fbk').hidden = false; $('#fa').innerHTML = `<button class="btn ghost lg" id="gno" style="color:var(--red)">Belum hafal</button><button class="btn lg" id="gok">${I.check}Udah hafal</button>`;
+    $('#gno').onclick = () => grade(false); $('#gok').onclick = () => grade(true);
+    setKeys(e => { if (e.key === '1') grade(false); else if (e.key === '2') grade(true); }); };
+  $('#flip').onclick = flip;
+  setKeys(e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+  window.scrollTo(0, 0);
+}
+
+// ===== KESIAPAN SIMULASI & ANALISIS =====
+const TARGET = {twk: 115, tiu: 90, tkp: 205};
+const practiced = () => S.sessions.filter(x => x.ids?.[0] !== 'sim').reduce((a, x) => a + (x.n || 0), 0);
+const lastSimT = k => Math.max(0, ...(S.sims || []).filter(x => x.kind === k || x.kind === 'full').map(x => x.t));
+function since(t, g) { return S.sessions.filter(x => x.t > t && x.ids?.[0] !== 'sim' && (!g || T[x.ids?.[0]]?.g === g)).reduce((a, x) => a + (x.n || 0), 0); }
+function readiness() {
+  if (S.simSnooze && practiced() < S.simSnooze) return null;
+  const fullT = Math.max(0, ...(S.sims || []).filter(x => x.kind === 'full').map(x => x.t));
+  const covered = STRONG.filter(id => (S.types[id]?.n || 0) >= 10).length, nFull = since(fullT);
+  if (nFull >= 150 && covered >= 10) return {kind: 'full', why: `Lu udah ngerjain ${nFull} soal latihan${fullT ? ' sejak simulasi lengkap terakhir' : ''}, dan ${covered} dari ${STRONG.length} tipe andalan udah dilatih minimal 10 soal.`};
+  if (fullT && nFull >= 100 && Date.now() - fullT > 5 * DAY) return {kind: 'full', why: `Udah ${Math.floor((Date.now() - fullT) / DAY)} hari sejak simulasi lengkap terakhir dan lu udah latihan ${nFull} soal lagi. Saatnya cek perkembangan.`};
+  for (const g of ['tkp', 'twk', 'tiu']) {
+    const n = since(lastSimT(g), g), types = EXAM.filter(t => t.g === g);
+    if (n >= 40 && types.every(t => (S.types[t.id]?.n || 0) >= 5)) return {kind: g, why: `Lu udah latihan ${n} soal ${GROUPS[g].n} dan semua tipenya udah dicoba. Coba ukur pakai mini simulasi.`};
+  }
+  return null;
+}
+function readyCard() {
+  const r = readiness(); if (!r) return '';
+  return `<section class="card ready"><div class="ic a">${I.clock}</div><div style="flex:1"><h2>Lu udah cukup latihan. Saatnya ${r.kind === 'full' ? 'simulasi lengkap' : 'mini simulasi ' + GROUPS[r.kind].n}!</h2><p>${r.why} Hasilnya bakal gw analisis: bagian mana yang udah aman, mana yang bocor, dan latihan apa berikutnya.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-gosim="${r.kind}">${I.play}Mulai sekarang (${SIMS[r.kind].d.split(' · ').slice(0, 2).join(', ')})</button><button class="btn ghost" data-snooze>Nanti dulu</button></div></div></section>`;
+}
+let pendingSim = null;
+function bindReady() {
+  main.querySelectorAll('[data-gosim]').forEach(b => b.onclick = () => { pendingSim = b.dataset.gosim; if (location.hash === '#simulasi') route(); else location.hash = 'simulasi'; });
+  main.querySelectorAll('[data-snooze]').forEach(b => b.onclick = () => { S.simSnooze = practiced() + 30; save(); b.closest('.ready').remove(); menu(location.hash.slice(1) || 'dashboard'); });
+}
+function analysis(h) {
+  const sm = SIMS[h.kind], prev = (S.sims || []).filter(x => x.kind === h.kind && x.t < h.t).slice(-1)[0];
+  const rows = [], recs = [];
+  // nilai vs batas & target
+  sm.gs.forEach(g => { const v = h[g], G2 = GROUPS[g], d = prev ? v - prev[g] : null;
+    rows.push(`<tr><td><b>${G2.n}</b></td><td class="${v < G2.pg ? 'c-r' : 'c-g'}"><b>${v}</b></td><td>${G2.pg}</td><td>${TARGET[g]}</td><td>${v >= TARGET[g] ? '<span class="pill g">Sesuai target</span>' : v >= G2.pg ? `<span class="pill a">Lulus, kurang ${TARGET[g] - v} dari target</span>` : `<span class="pill r">Kurang ${G2.pg - v} dari batas</span>`}</td><td>${d == null ? '–' : `<b class="${d > 0 ? 'c-g' : d < 0 ? 'c-r' : ''}">${d > 0 ? '+' : ''}${d}</b>`}</td></tr>`); });
+  // tipe terkuat & terlemah
+  const per = Object.entries(h.per || {}).map(([id, [n, c]]) => ({id, n, c, r: c / n})).filter(x => T[x.id]);
+  const strongW = per.filter(x => STRONG.includes(x.id)).sort((a, b) => a.r - b.r);
+  const cheatS = per.filter(x => CHEAT.includes(x.id));
+  const best = per.slice().sort((a, b) => b.r - a.r).filter(x => x.r >= .8).slice(0, 3);
+  const leak = strongW.filter(x => x.r < .8).slice(0, 3);
+  // waktu
+  const ms = h.ms || {}, totMs = Object.values(ms).reduce((a, b) => a + b, 0) || 1, nQ = per.reduce((a, x) => a + x.n, 0);
+  const cheatMs = h.cheatMs || 0, cheatPts = cheatS.reduce((a, x) => a + x.c * 5, 0);
+  const lines = [];
+  if (best.length) lines.push(`<li><b>Udah aman:</b> ${best.map(x => `${T[x.id].n} (${Math.round(x.r * 100)}%)`).join(', ')}. Cukup dijaga.</li>`);
+  if (leak.length) lines.push(`<li><b>Bocor di tipe andalan:</b> ${leak.map(x => `${T[x.id].n} (${x.c}/${x.n})`).join(', ')}. Ini prioritas, karena tipe andalan harusnya hampir sempurna.</li>`);
+  if (h.kosong) lines.push(`<li><b>${h.kosong} soal dikosongkan.</b> Soal kosong pasti 0, sedangkan tebakan punya peluang 20%. Selalu isi semua sebelum waktu habis.</li>`);
+  if (h.rag && h.rag[0]) lines.push(`<li><b>Ragu-ragu:</b> ${h.rag[0]} soal ditandai ragu, ${h.rag[1]} di antaranya benar (${Math.round(h.rag[1] / h.rag[0] * 100)}%). ${h.rag[1] / h.rag[0] >= .5 ? 'Insting pertama lu lumayan, percaya diri aja.' : 'Insting di soal ragu masih sering meleset. Baca ulang materi tipe itu.'}</li>`);
+  if (h.kind === 'full' && cheatMs) lines.push(`<li><b>Waktu:</b> ${mmss(cheatMs / 1000)} (${Math.round(cheatMs / totMs * 100)}% waktu) habis di soal hitungan & gambar, hasilnya ${cheatPts} poin. ${cheatMs / totMs > .35 ? 'Kebanyakan. Di ujian, potong waktunya: tebak cerdas lalu lanjut, pakai sisa waktu buat TWK & TKP.' : 'Porsinya udah pas, pertahankan.'}</li>`);
+  if (h.used && sm.min) { const avg = h.used / Math.max(1, nQ - (h.kosong || 0)); lines.push(`<li><b>Kecepatan:</b> rata-rata ${Math.round(avg)} detik per soal dijawab (batas aman ${Math.round(sm.min * 60 / nQ)} detik). ${h.used >= sm.min * 60 - 5 ? 'Waktu lu habis, latihan kecepatan di tipe yang paling lama.' : `Masih sisa ${mmss(sm.min * 60 - h.used)}, bisa dipakai buat cek ulang soal ragu.`}</li>`); }
+  // rekomendasi
+  sm.gs.forEach(g => { if (h[g] < GROUPS[g].pg) recs.push(`${GROUPS[g].n} masih di bawah batas lulus. Ini paling darurat karena satu tes gagal = gugur.`); });
+  if (leak.length) recs.push(`Latih ${leak.map(x => T[x.id].n).join(', ')} sampai 90% (tombol di bawah langsung mulai sesinya).`);
+  if (sm.gs.includes('tkp') && h.tkp < TARGET.tkp) { const tk = per.filter(x => T[x.id].g === 'tkp').sort((a, b) => a.r - b.r)[0]; if (tk) recs.push(`TKP ${h.tkp}, target ${TARGET.tkp}. Aspek paling lemah: ${T[tk.id].n}. Baca lagi bagian "pola soal" di materinya.`); }
+  if (sm.gs.includes('tiu') && h.tiu < TARGET.tiu) recs.push(`TIU ${h.tiu}. Paling cepat naik dari TIU verbal (silogisme, induktif, analitis), bukan dari hitungan.`);
+  if (!recs.length) recs.push('Semua udah sesuai target. Lanjut jaga ritme dan coba simulasi lengkap lagi 3–5 hari lagi.');
+  const fix = [...new Set([...leak.map(x => x.id), ...strongW.slice(0, 3).map(x => x.id)])].slice(0, 3);
+  return {html: `<section class="card"><div class="hd"><h2>Analisis hasil</h2>${prev ? `<span class="note">dibanding ${sm.n.toLowerCase()} sebelumnya (${new Date(prev.t).toLocaleDateString('id-ID', {day: 'numeric', month: 'short'})})</span>` : ''}</div>
+    <div class="scroll"><table><thead><tr><th>Tes</th><th>Nilai</th><th>Batas lulus</th><th>Target lu</th><th>Status</th><th>Perubahan</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+    <h3 class="ah">Yang gw lihat</h3><ul class="alist">${lines.join('')}</ul>
+    <h3 class="ah">Yang harus lu lakuin sekarang</h3><ol class="alist">${recs.map(x => `<li>${x}</li>`).join('')}</ol>
+    ${fix.length ? `<p style="margin-top:16px"><button class="btn" id="afix">${I.play}Latih yang bocor sekarang: ${fix.map(id => T[id].n).join(', ')}</button></p>` : ''}</section>`, fix};
+}
+function bindAnalysis(a) { const b = $('#afix'); if (b) b.onclick = () => { startFlowLater = a.fix; if (location.hash === '#belajar-x') route(); else location.hash = 'belajar-x'; }; }
+let startFlowLater = null;
+function analisisPage(i) {
+  const h = (S.sims || [])[i]; if (!h) { location.hash = 'simulasi'; return; }
+  const a = analysis(h), sm = SIMS[h.kind];
+  main.innerHTML = `<section class="card"><div class="hd"><div><h2>${sm.n} · ${new Date(h.t).toLocaleDateString('id-ID', {weekday: 'long', day: 'numeric', month: 'long'})}</h2><p class="note">Total ${sm.gs.reduce((s, g) => s + h[g], 0)} · waktu ${mmss(h.used)}</p></div><a href="#simulasi">← Kembali</a></div></section>${a.html}`;
+  bindAnalysis(a);
+}
+// ===== SINKRON MANUAL (kode progres) =====
+const encS = o => 'SKD1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const decS = s => { s = s.trim().replace(/\s+/g, ''); if (!s.startsWith('SKD1:')) throw new Error('bukan kode'); return JSON.parse(decodeURIComponent(escape(atob(s.slice(5))))); };
+function mergeS(a, b) {
+  const out = JSON.parse(JSON.stringify(a));
+  out.types = out.types || {};
+  for (const id in b.types || {}) { const x = out.types[id], y = b.types[id]; if (!x || (y.n || 0) > (x.n || 0)) out.types[id] = y; }
+  const uni = (A, B, k) => { const m = new Map(); [...(A || []), ...(B || [])].forEach(x => m.set(k(x), x)); return [...m.values()].sort((p, q) => (p.t || 0) - (q.t || 0)); };
+  const byT = x => x.t + '|' + (x.kind || x.name || (x.ids || []).join());
+  out.sessions = uni(a.sessions, b.sessions, byT).slice(-300);
+  out.tryouts = uni(a.tryouts, b.tryouts, byT);
+  out.sims = uni(a.sims, b.sims, byT).slice(-50);
+  out.rev = a.rev || [];
+  out.cards = {...(a.cards || {})};
+  for (const id in b.cards || {}) { const x = out.cards[id], y = b.cards[id]; if (!x || y[0] > x[0] || (y[0] === x[0] && y[1] > x[1])) out.cards[id] = y; }
+  out.revDone = Math.max(a.revDone || 0, b.revDone || 0);
+  out.testDate = a.testDate || b.testDate;
+  return out;
+}
+function syncPage() {
+  const pack = () => { const o = {...S}; delete o.rev; o.sessions = (S.sessions || []).slice(-150); return o; }; const code = encS(pack());
+  main.innerHTML = `<section class="card"><div class="hd"><div><h2>Sinkron progres laptop ↔ HP</h2><p class="note" style="font-size:14px">Progres di laptop dan di HP kesimpen terpisah. Biar nyambung: <b>salin kode</b> di satu perangkat, kirim ke perangkat lain (misal lewat Catatan/Notes atau chat ke diri sendiri), lalu <b>tempel</b> di sana. Progres digabung, gak ada yang kehapus. Lakuin dua arah kalau lu latihan di dua-duanya. Paling aman kirim lewat email ke diri sendiri atau Notes, karena kodenya bisa panjang. (Daftar "Ulang soal salah" tetap per perangkat.)</p></div></div>
+    <h3 class="ah">1. Salin kode dari perangkat ini</h3>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="cp">${I.doc}Salin kode progres</button><span class="note" id="cpm">${Math.max(1, Math.round(code.length / 1024))} KB · ${S.sessions.length} sesi · ${(S.sims || []).length} simulasi</span></p>
+    <textarea id="cpo" class="ta" readonly rows="3">${esc(code)}</textarea>
+    <h3 class="ah">2. Tempel kode dari perangkat lain</h3>
+    <textarea id="pin" class="ta" rows="3" placeholder="Tempel kode yang diawali SKD1: di sini"></textarea>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><button class="btn" id="imp">${I.redo}Gabungkan progres</button><span id="impm" class="note" style="font-size:14px"></span></p></section>`;
+  $('#cp').onclick = async () => { const ta = $('#cpo');
+    try { await navigator.clipboard.writeText(ta.value); $('#cpm').textContent = 'Kode tersalin. Tempel di perangkat lain.'; }
+    catch (e) { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); $('#cpm').textContent = 'Kodenya udah gw blok, tinggal tekan Salin/Copy.'; } };
+  $('#imp').onclick = () => { const m = $('#impm');
+    try { const b = decS($('#pin').value); if (!b || !b.types) throw 0;
+      const before = S.sessions.length; S = mergeS(S, b); save();
+      m.innerHTML = `<span class="c-g"><b>Berhasil digabung.</b></span> Sekarang ${S.sessions.length} sesi (${S.sessions.length - before} baru), ${(S.sims || []).length} simulasi.`; $('#pin').value = ''; $('#cpo').value = encS(pack()); }
+    catch (e) { m.innerHTML = '<span class="c-r">Kodenya gak kebaca. Pastikan disalin utuh, diawali SKD1:</span>'; } };
+}
+function route() {
+  clearInterval(tick); setKeys(null); if (SM && location.hash !== '#hasil') { simAcc(); simSave(); SM = null; }
+  const h = location.hash.slice(1) || 'dashboard';
+  if (h === 'belajar') { menu('belajar'); return startFlow(pickPlan()); }
+  if (h.startsWith('b-') && T[h.slice(2)]) { const t = T[h.slice(2)]; menu(t.g); $('#ttl').textContent = 'Belajar: ' + t.n; return startFlow([t.id]); }
+  flow = null;
+  if (GROUPS[h]) { menu(h); return groupPage(h); }
+  if (h === 'tryout') { menu(h); return tryoutPage(); }
+  if (h === 'ulang') { menu(h); return revPage(); }
+  if (h === 'sinkron') { menu(h); return syncPage(); }
+  if (h === 'materi') { menu(h); return materiPage(); }
+  if (h === 'hafalan') { menu(h); return hafalPage(); }
+  if (h === 'simulasi') { menu(h); return simPage(); }
+  if (h === 'hasil') { menu('simulasi'); return simResult(false); }
+  if (h.startsWith('analisis-')) { menu('simulasi'); $('#ttl').textContent = 'Analisis simulasi'; return analisisPage(+h.slice(9)); }
+  if (h === 'belajar-x') { menu('belajar'); const ids = startFlowLater || pickPlan(); startFlowLater = null; return startFlow(ids); }
+  menu('dashboard'); dashboard(); window.scrollTo(0, 0);
+}
+loadLocal();
+addEventListener('hashchange', route);
+route(); syncChip();
+initDb();
 }
 
 </script>

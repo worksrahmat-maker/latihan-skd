@@ -153,6 +153,58 @@ footer{padding:0 clamp(16px,3vw,32px) 28px;font-size:13px;color:var(--mut)}
 .content{padding:14px 12px 32px;gap:14px}.card{padding:16px;border-radius:14px}.hero{padding:20px 18px;border-radius:16px}.hero small{font-size:15px}.hero h2{font-size:26px}
 .steps{gap:6px}.steps .st{font-size:13px;padding:5px 10px}.sub3{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:12px;gap:6px;scrollbar-width:none}.sub3 span{flex:none}.sub3::-webkit-scrollbar{display:none}
 .qt{font-size:16px}.opt{font-size:15px}}
+/* ===== interaktif ===== */
+.vz{border:1.5px solid var(--blue);border-radius:16px;background:var(--card);padding:14px;margin:4px 0 14px;--it:46px;--gp:34px}
+.vz-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.vz-hd b{color:var(--blue);font-size:15px}.vz-n{font-size:12px;color:var(--mut);font-weight:700}
+.vz-st{overflow-x:auto;padding:4px 2px 8px;min-height:60px}
+.vz-cap{font-size:15px;line-height:1.55;padding:10px 12px;border-radius:12px;background:var(--bluet);animation:vzIn .35s ease both}
+.vz-ask:empty{display:none}.vz-ask{margin-top:10px}.vz-q{font-weight:700;font-size:15px;margin-bottom:8px}.vz-q.done{color:var(--green);font-weight:600}
+.vz-in{display:flex;gap:8px;flex-wrap:wrap}.vz-in input{flex:1;min-width:110px;font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.vz-in input:focus{outline:none;border-color:var(--blue)}.vz-fb{margin-top:8px;font-size:15px}.vz-fb:empty{display:none}
+.vz-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.vz-ctl .pri{margin-left:auto}
+.vz-b{font:inherit;font-size:14px;font-weight:700;padding:9px 14px;min-height:40px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vz-b:hover:not(:disabled){border-color:var(--blue)}.vz-b:disabled{opacity:.4;cursor:default}.vz-b.pri{background:var(--blue);border-color:var(--blue);color:#fff}.vz-b.ghost{border-style:dashed;color:var(--mut)}
+.vz-b.okp,.vo.okp{border-color:var(--green);background:var(--greent);color:var(--green)}.vz-b.nop,.vo.nop{border-color:var(--red);background:var(--redt);color:var(--red)}
+.nw{animation:vzIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 120ms)}
+@keyframes vzIn{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes vzGrow{from{width:0}}
+@keyframes vzDrive{from{left:0}to{left:calc(100% - 34px)}}
+@media(prefers-reduced-motion:reduce){.nw,.vz-cap,.car,.vbar i{animation:none!important}}
+.vgrid{display:grid;align-items:center;justify-items:center;row-gap:8px;width:max-content;margin:0 auto}
+.vi{width:var(--it);height:var(--it);display:grid;place-items:center;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.vi.q{border-style:dashed;color:var(--blue)}.vi.ok{background:var(--greent);border-color:var(--green);color:var(--green);border-style:solid}
+.vi.gO{background:var(--bluet);border-color:var(--blue)}.vi.gE{background:var(--ambert);border-color:var(--amber)}.cO{color:var(--blue)}.cE{color:var(--amber)}
+.vl{font-size:13px;font-weight:800;padding:3px 6px;border-radius:8px;white-space:nowrap}.vl.df{color:var(--blue);background:var(--bluet)}.vl.d2{color:#7c3aed;background:#f3e8ff}.vl.num{color:var(--mut);font-weight:700}.vl.sm{font-size:11px}
+.vl.gO{color:var(--blue);background:var(--bluet)}.vl.gE{color:var(--amber);background:var(--ambert)}
+.vq{font-size:15px;line-height:1.7;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+mark.qk{background:#fff3c4;color:inherit;border-radius:4px;padding:0 2px}mark.qn{background:var(--bluet);color:var(--blue);font-weight:800;border-radius:4px;padding:0 3px}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vchip{padding:6px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--blue);font-size:14px}.vchip b{color:var(--blue)}
+.vf{font-size:clamp(18px,4vw,24px);font-weight:800;text-align:center;padding:14px;border-radius:12px;background:var(--bg);font-variant-numeric:tabular-nums}
+.road{position:relative;height:58px;border-bottom:4px dashed var(--mut);margin:6px 4px 10px}.car{position:absolute;bottom:2px;font-size:28px;animation:vzDrive 2.6s ease-in-out both}
+.road .rs,.road .re{position:absolute;bottom:-26px;font-size:12px;font-weight:700;color:var(--mut)}.road .rs{left:0}.road .re{right:0}
+.tri{display:block;width:150px;margin:18px auto 0;color:var(--ink)}.tri text{font-size:22px;font-weight:800;fill:var(--blue)}.tri text.hid{fill:var(--red)}
+.vbars{display:grid;gap:8px}.vbar{position:relative;height:34px;border-radius:10px;background:var(--bg);overflow:hidden}.vbar i{position:absolute;inset:0 auto 0 0;border-radius:10px;background:var(--blue);opacity:.85}
+.vbar.b2 i{background:#7c3aed}.vbar.b3 i{background:var(--green)}.vbar.bx i{background:var(--red);opacity:.35}.vbar span{position:relative;z-index:1;display:block;padding:7px 10px;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.vbar.bx span{color:var(--red);text-shadow:none}
+.areas{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-end}.areas>div{display:grid;gap:6px;justify-items:center}.areas small{font-size:12px;font-weight:700;color:var(--mut)}
+.area{display:grid;grid-template-columns:repeat(var(--c),7px);gap:1.5px}.area i{width:7px;height:7px;border-radius:2px;background:var(--blue);opacity:.75}.areas .nw .area i{background:var(--green)}
+.blks{display:grid;gap:8px}.blks>div{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.blks span{width:64px;font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis}.blks i{width:26px;height:26px;border-radius:6px;background:var(--blue);opacity:.8}.blks i.b2{background:#7c3aed}.blks i.b3{background:var(--green)}.blks i.hl{background:var(--amber);opacity:1;animation:vzIn .5s both}
+.vt td,.vt th{text-align:center!important;width:auto!important;font-size:15px}
+.vfig{margin-bottom:8px}.vfig .row,.vfig .mx{margin-bottom:6px}
+.vopts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:440px}
+.vo{position:relative;display:grid;justify-items:center;gap:2px;padding:4px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:inherit;color:inherit;transition:opacity .4s}
+.vo b{font-size:12px;color:var(--mut)}.vo .fig{max-width:64px}button.vo{cursor:pointer}button.vo:hover{border-color:var(--blue)}
+.vo.x{opacity:.28}.vo.x::after{content:'';position:absolute;inset:50% 6px auto;height:3px;background:var(--red);transform:rotate(-35deg);border-radius:2px}
+.vsum{margin-top:6px}.vsum summary{cursor:pointer;font-weight:700;color:var(--blue);padding:6px 0}
+.vpre{padding:12px 14px;border-radius:14px;background:var(--ambert);border:1px solid var(--line);margin-bottom:14px;font-size:15px}
+.vpre-b,.vchoice{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.vpre-fb:empty{display:none}.vpre-fb{margin-top:10px}
+.vlock .opts{opacity:.35;pointer-events:none;filter:grayscale(.6)}
+.kw{cursor:pointer;border-radius:5px;padding:1px 1px;transition:background .15s}.kw:hover{background:var(--bluet)}.kw.sel{background:var(--blue);color:#fff}
+.kw.hit,.vlg .hit{background:var(--greent);color:var(--green);font-weight:800;box-shadow:inset 0 -2px var(--green)}.kw.miss,.vlg .miss{background:#fff3c4;color:var(--amber);font-weight:800;box-shadow:inset 0 -2px var(--amber)}.kw.extra{text-decoration:line-through;color:var(--mut)}.kw.off{cursor:default}.vlg{font-size:13px;color:var(--mut)}.vlg i{font-style:normal;padding:0 4px;border-radius:4px}
+.opt .rk{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--blue);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.rank{margin:4px 0 14px}.rt{width:100%;border-collapse:collapse;font-size:14px}.rt th{text-align:left;font-size:12px;color:var(--mut);padding:4px 6px}.rt td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}.rt td:nth-child(-n+2){width:42px;text-align:center;font-weight:800}
+.rt tr.okr td:nth-child(2){color:var(--green)}.rt small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+@media(max-width:600px){.vz{padding:12px;--it:38px;--gp:26px}.vi{font-size:14px;border-radius:10px}.vz-ctl .vz-b{flex:1 1 auto;padding:9px 8px}.vz-ctl .pri{flex-basis:100%;margin-left:0}.vopts{gap:4px}}
 </style>
 </head>
 <body>
@@ -1397,25 +1449,25 @@ function cerita(t, lv) {
   if (t === 0) { const v = pick([40, 50, 60, 80]); const tm = pick(lv === 1 ? [2, 3, 4] : lv === 3 ? [1.5, 2.5, 3.5, 4.5] : [1.5, 2, 2.5, 3, 3.5, 4]); const d = v * tm;
     const lbl = h => `${Math.floor(h)} jam${h % 1 ? ' 30 menit' : ''}`;
     const {opts, a} = build(lbl(tm), [lbl(tm + .5), lbl(tm - .5), lbl(tm + 1), lbl(Math.max(.5, tm - 1))].filter(x => !x.startsWith('0 jam')));
-    return {q: `Sebuah mobil dinas menempuh jarak ${d} km dengan kecepatan rata-rata ${v} km/jam. Berapa lama waktu perjalanannya?`, opts, a,
+    return {vz: {k: 'jarak', J: d, K: v, W: tm}, q: `Sebuah mobil dinas menempuh jarak ${d} km dengan kecepatan rata-rata ${v} km/jam. Berapa lama waktu perjalanannya?`, opts, a,
       e: `1) Pertanyaan: <b>waktu</b>. 2) Kode: J = ${d}, K = ${v}.<br>Rumus segitiga: <b>W = J ÷ K</b><br>${d} ÷ ${v} = ${tm} jam = <b>${lbl(tm)}</b><br><i>0,5 jam = 30 menit.</i>`}; }
   if (t === 1) { const [x, y] = pick(lv === 1 ? [[6,3],[12,6],[4,12],[6,12]] : lv === 3 ? [[10,15],[20,30],[30,20],[12,24],[20,5]] : [[6,3],[12,6],[10,15],[20,30],[4,12],[6,12],[12,24],[20,5],[30,20],[12,4]]); const ans = x * y / (x + y);
-    return numQ(`${A} dapat menyelesaikan input data seorang diri dalam ${x} hari, sedangkan ${B} dalam ${y} hari. Jika mereka bekerja bersama, pekerjaan itu selesai dalam berapa hari?`, ans,
-      `Rumus cepat 2 orang kerja bareng: <b>(a × b) ÷ (a + b)</b><br>(${x} × ${y}) ÷ (${x} + ${y}) = ${x*y} ÷ ${x+y} = <b>${ans} hari</b><br><i>Cek logika: hasilnya harus lebih kecil dari yang tercepat (${Math.min(x,y)} hari).</i>`, [1, 2, -1, x - ans, y - ans]); }
+    return Object.assign({vz: {k: 'kerja', A, B, a: x, b: y, ans}}, numQ(`${A} dapat menyelesaikan input data seorang diri dalam ${x} hari, sedangkan ${B} dalam ${y} hari. Jika mereka bekerja bersama, pekerjaan itu selesai dalam berapa hari?`, ans,
+      `Rumus cepat 2 orang kerja bareng: <b>(a × b) ÷ (a + b)</b><br>(${x} × ${y}) ÷ (${x} + ${y}) = ${x*y} ÷ ${x+y} = <b>${ans} hari</b><br><i>Cek logika: hasilnya harus lebih kecil dari yang tercepat (${Math.min(x,y)} hari).</i>`, [1, 2, -1, x - ans, y - ans])); }
   if (t === 2) { const h = R(4, 30) * 25000; const p = pick(lv === 1 ? [10, 20, 50] : [10, 20, 25, 30, 40, 50]); const q = lv === 3 ? pick([15, 20, 25]) : pick([10, 20]); const h1 = h * (100 - p) / 100; const ans = h1 * (100 - q) / 100;
     const {opts, a} = build(ans, [h*(100-p-q)/100, ans + 25000, ans - 25000, ans + 50000, h1]);
-    return {q: `Harga sebuah printer ${rp(h)}. Toko memberi diskon ${p}%, lalu diskon tambahan ${q}% dari harga setelah diskon pertama. Berapa harga yang harus dibayar?`, opts: opts.map(rp), a,
+    return {vz: {k: 'diskon', h, p, q, h1, ans}, q: `Harga sebuah printer ${rp(h)}. Toko memberi diskon ${p}%, lalu diskon tambahan ${q}% dari harga setelah diskon pertama. Berapa harga yang harus dibayar?`, opts: opts.map(rp), a,
       e: `Jebakan: diskon ${p}% + ${q}% <b>bukan</b> diskon ${p+q}%.<br>Setelah diskon 1: bayar ${100-p}% → ${rp(h)} × ${100-p}% = ${rp(h1)}<br>Setelah diskon 2: bayar ${100-q}% → ${rp(h1)} × ${100-q}% = <b>${rp(ans)}</b>`}; }
   if (t === 3) { const x = R(5, 15), k = R(3, 4), tt = pick([3, 5, 10]); const S = (k + 1) * x + 2 * tt;
-    return numQ(`Umur ayah sekarang ${k} kali umur anaknya. ${tt} tahun lagi, jumlah umur mereka ${S} tahun. Berapa umur ayah sekarang?`, k * x,
-      `<b>Baca pertanyaan dulu</b>: umur ayah SEKARANG.<br>Kode: anak = a, ayah = ${k}a.<br>${tt} th lagi: (a + ${tt}) + (${k}a + ${tt}) = ${S} → ${k+1}a + ${2*tt} = ${S}<br>${k+1}a = ${S - 2*tt} → a = ${x}<br>Ayah = ${k} × ${x} = <b>${k*x} tahun</b><br><i>Jurus cepat: coba masukkan pilihan jawaban, pilih yang habis dibagi ${k}.</i>`, [k, -k, tt, -tt, x]); }
+    return Object.assign({vz: {k: 'umur', x, m: k, tt, S}}, numQ(`Umur ayah sekarang ${k} kali umur anaknya. ${tt} tahun lagi, jumlah umur mereka ${S} tahun. Berapa umur ayah sekarang?`, k * x,
+      `<b>Baca pertanyaan dulu</b>: umur ayah SEKARANG.<br>Kode: anak = a, ayah = ${k}a.<br>${tt} th lagi: (a + ${tt}) + (${k}a + ${tt}) = ${S} → ${k+1}a + ${2*tt} = ${S}<br>${k+1}a = ${S - 2*tt} → a = ${x}<br>Ayah = ${k} × ${x} = <b>${k*x} tahun</b><br><i>Jurus cepat: coba masukkan pilihan jawaban, pilih yang habis dibagi ${k}.</i>`, [k, -k, tt, -tt, x])); }
   if (t === 4) { const [a, b] = pick(lv === 1 ? [[2,3],[3,4],[1,2]] : [[2,3],[3,5],[2,5],[3,4],[4,7],[5,8]]); const u = R(2, 12) * 5000; const sel = (b - a) * u;
     const {opts, a: ai} = build((a + b) * u, [b * u, a * u, (a + b) * u + u, (a + b) * u - u, sel * 2]);
-    return {q: `Perbandingan uang ${A} dan ${B} adalah ${a} : ${b}. Selisih uang mereka ${rp(sel)}. Berapa jumlah uang mereka berdua?`, opts: opts.map(rp), a: ai,
+    return {vz: {k: 'rasio', a, b, u, sel, A, B}, q: `Perbandingan uang ${A} dan ${B} adalah ${a} : ${b}. Selisih uang mereka ${rp(sel)}. Berapa jumlah uang mereka berdua?`, opts: opts.map(rp), a: ai,
       e: `Cari nilai <b>1 bagian</b> dulu.<br>Selisih = ${b} − ${a} = ${b-a} bagian = ${rp(sel)} → 1 bagian = ${rp(u)}<br>Jumlah = ${a} + ${b} = ${a+b} bagian = ${a+b} × ${rp(u)} = <b>${rp((a+b)*u)}</b>`}; }
   const n = lv === 1 ? R(4, 5) : R(4, 9), m = R(70, 82), m2 = m + (lv === 1 ? 1 : R(1, 3)); const x = (n + 1) * m2 - n * m;
-  return numQ(`Rata-rata nilai ${n} pegawai dalam tes adalah ${m}. Setelah nilai satu pegawai baru dimasukkan, rata-ratanya menjadi ${m2}. Berapa nilai pegawai baru itu?`, x,
-    `Rumus: <b>nilai baru = rata-rata baru + (jumlah orang lama × kenaikan)</b><br>${m2} + (${n} × ${m2 - m}) = ${m2} + ${n*(m2-m)} = <b>${x}</b><br><i>Cara biasa: ${n+1}×${m2} − ${n}×${m} = ${(n+1)*m2} − ${n*m} = ${x}</i>`, [1, -1, m2 - m, -(m2 - m), n]);
+  return Object.assign({vz: {k: 'rata', n, m, m2, x}}, numQ(`Rata-rata nilai ${n} pegawai dalam tes adalah ${m}. Setelah nilai satu pegawai baru dimasukkan, rata-ratanya menjadi ${m2}. Berapa nilai pegawai baru itu?`, x,
+    `Rumus: <b>nilai baru = rata-rata baru + (jumlah orang lama × kenaikan)</b><br>${m2} + (${n} × ${m2 - m}) = ${m2} + ${n*(m2-m)} = <b>${x}</b><br><i>Cara biasa: ${n+1}×${m2} − ${n}×${m} = ${(n+1)*m2} − ${n*m} = ${x}</i>`, [1, -1, m2 - m, -(m2 - m), n]));
 }
 
 // ===== SILOGISME =====
@@ -1544,7 +1596,7 @@ function fig(F, cls = '') {
 }
 const qbox = `<svg class="fig q" viewBox="-48 -48 96 96" aria-hidden="true"><text x="0" y="14" text-anchor="middle" font-size="44" font-weight="800" fill="currentColor">?</text></svg>`;
 const fk = F => JSON.stringify([F.s, F.f || 0, ((F.r || 0) % 360 + 360) % 360, F.n || 1, F.m == null ? -1 : (F.m % 360 + 360) % 360]);
-function figBuild(correct, wrongs) { const {opts, a} = build(correct, wrongs, fk); return {opts: opts.map(F => fig(F)), a, figOpts: true}; }
+function figBuild(correct, wrongs) { const {opts, a} = build(correct, wrongs, fk); return {opts: opts.map(F => fig(F)), a, figOpts: true, figF: opts, ansF: correct}; }
 const rotName = d => `${Math.abs(d)}° ${d > 0 ? 'searah' : 'berlawanan arah'} jarum jam`;
 
 function serial(t, lv) {
@@ -1561,7 +1613,7 @@ function serial(t, lv) {
     for (let i = 0; i < 4; i++) seq.push({s, f: i % 2 ? 2 : 0, m: m0 + i*st}); ans = {s, f: 0, m: m0 + 4*st};
     wr = [{s, f: 2, m: m0 + 4*st}, {s, f: 0, m: m0 + 3*st}, {s, f: 0, m: m0 + 5*st}, {s, f: 2, m: m0 + 5*st}];
     e = `Dua elemen bergerak:<br>1) <b>Titik</b> pindah ${rotName(st)} 90° tiap langkah.<br>2) <b>Arsiran</b> selang-seling kosong/arsir → berikutnya kosong.<br>Coret pilihan yang salah di salah satu elemen.`; }
-  return {q: 'Gambar berikutnya adalah...', fig: `<div class="row">${seq.map(F => fig(F)).join('')}${qbox}</div>`, ...figBuild(ans, wr), e};
+  return {q: 'Gambar berikutnya adalah...', fig: `<div class="row">${seq.map(F => fig(F)).join('')}${qbox}</div>`, ...figBuild(ans, wr), figSeq: seq, e};
 }
 
 const TR = [
@@ -1666,18 +1718,18 @@ function cerita2(t, lv) {
   if (t === 6) { const m = R(4, 40) * 5000, p = pick(lv === 1 ? [10, 20, 25] : [12, 15, 20, 25, 30, 40]), jual = m * (100 + p) / 100;
     const ask = lv === 3 ? 'persen' : 'jual';
     if (ask === 'persen') { const {opts, a} = build(p + '%', [(p + 5) + '%', (p - 5) + '%', Math.round((jual - m) / jual * 100) + '%', (p * 2) + '%']);
-      return {q: `${A} membeli barang seharga ${rp(m)} lalu menjualnya seharga ${rp(jual)}. Berapa persen keuntungannya?`, opts, a,
+      return {vz: {k: 'untungP', m, p, jual}, q: `${A} membeli barang seharga ${rp(m)} lalu menjualnya seharga ${rp(jual)}. Berapa persen keuntungannya?`, opts, a,
         e: `Rumus: <b>% untung = untung ÷ harga BELI × 100%</b><br>Untung = ${rp(jual)} − ${rp(m)} = ${rp(jual - m)}<br>${rp(jual - m)} ÷ ${rp(m)} × 100% = <b>${p}%</b><br><i>Jebakan: membagi dengan harga jual.</i>`}; }
     const {opts, a} = build(jual, [m * (100 - p) / 100, jual + 5000, jual - 5000, m + p * 1000]);
-    return {q: `${A} membeli barang seharga ${rp(m)} dan ingin untung ${p}%. Berapa harga jualnya?`, opts: opts.map(rp), a,
+    return {vz: {k: 'untungJ', m, p, jual}, q: `${A} membeli barang seharga ${rp(m)} dan ingin untung ${p}%. Berapa harga jualnya?`, opts: opts.map(rp), a,
       e: `Untung ${p}% → harga jual = <b>${100 + p}%</b> × harga beli.<br>10% dari ${rp(m)} = ${rp(m / 10)}, jadi ${p}% = ${rp(m * p / 100)}<br>${rp(m)} + ${rp(m * p / 100)} = <b>${rp(jual)}</b>`}; }
   if (t === 7) { const [n, d] = pick(lv === 1 ? [[6, 12], [4, 10], [5, 12]] : [[6, 15], [8, 12], [10, 9], [12, 10], [9, 20]]); const n2 = n * d, d2 = pick([d / 2, d * 2 / 3, d * 3 / 4, d / 3].filter(x => Number.isInteger(x) && x > 0 && Number.isInteger(n2 / x)));
     const tot = n2 / d2, add = tot - n;
-    return numQ(`Sebuah pekerjaan dapat diselesaikan ${n} orang dalam ${d} hari. Agar selesai dalam ${d2} hari, berapa orang <b>tambahan</b> yang dibutuhkan?`, add,
-      `Perbandingan <b>berbalik nilai</b>: orang × hari = tetap.<br>${n} × ${d} = ${n2} → ${n2} ÷ ${d2} = ${tot} orang<br>Tambahan = ${tot} − ${n} = <b>${add} orang</b><br><i>Jebakan: menjawab ${tot} (total), padahal yang ditanya tambahannya.</i>`, [n, -1, 1, 2, -2]); }
+    return Object.assign({vz: {k: 'pekerja', n, d, d2, tot, add}}, numQ(`Sebuah pekerjaan dapat diselesaikan ${n} orang dalam ${d} hari. Agar selesai dalam ${d2} hari, berapa orang <b>tambahan</b> yang dibutuhkan?`, add,
+      `Perbandingan <b>berbalik nilai</b>: orang × hari = tetap.<br>${n} × ${d} = ${n2} → ${n2} ÷ ${d2} = ${tot} orang<br>Tambahan = ${tot} − ${n} = <b>${add} orang</b><br><i>Jebakan: menjawab ${tot} (total), padahal yang ditanya tambahannya.</i>`, [n, -1, 1, 2, -2])); }
   const m = R(2, 20) * 1000000, p = pick([6, 8, 10, 12]), bl = lv === 1 ? 12 : pick([6, 9, 18, 24]); const bunga = m * p / 100 * bl / 12;
   const {opts, a} = build(m + bunga, [bunga, m + m * p / 100, m + bunga / 2, m + bunga * 2]);
-  return {q: `${B} menabung ${rp(m)} di bank dengan bunga tunggal ${p}% per tahun. Berapa jumlah tabungannya setelah ${bl} bulan?`, opts: opts.map(rp), a,
+  return {vz: {k: 'bunga', m, p, bl, bunga}, q: `${B} menabung ${rp(m)} di bank dengan bunga tunggal ${p}% per tahun. Berapa jumlah tabungannya setelah ${bl} bulan?`, opts: opts.map(rp), a,
     e: `Bunga tunggal: <b>bunga = modal × % per tahun × (bulan ÷ 12)</b><br>${p}% × ${rp(m)} = ${rp(m * p / 100)} per tahun<br>× ${bl}/12 = ${rp(bunga)}<br>Tabungan = ${rp(m)} + ${rp(bunga)} = <b>${rp(m + bunga)}</b><br><i>Jebakan: menjawab bunganya saja.</i>`};
 }
 // Posisi duduk berjajar: petunjuk dibuat sampai jawabannya tunggal (dicek dengan mencoba semua susunan)
@@ -1721,10 +1773,366 @@ const wrap = k => Object.assign((o = {}) => {
   if (k === 'silogisme' && lv === 3 && q.q.split('<br>').length >= 3) { const parts = q.q.split('<br>'); q.q = [parts[1], parts[0], ...parts.slice(2)].join('<br>'); }
   return {...q, sub: t, subN: names[t], lv};
 }, {subs: SUBS[k], lvl: true});
-const GEN = {fromBank};
+const GEN = {fromBank, fig, SUBS};
 for (const k in FN) GEN[k] = wrap(k);
 window.GEN = GEN;
 
+}
+
+</script>
+<script>
+// Kata kunci soal TWK Bela Negara untuk mode "tap kata kunci".
+// Format: [potongan teks soal yang unik, [kata kunci persis seperti di soal], tips singkat kenapa kata itu penting]
+window.KUNCI = {
+'twk-bn': [
+ ['Hak dan kewajiban setiap warga negara untuk ikut serta', ['Hak dan kewajiban', 'pembelaan negara', 'Pasal'], 'Bela negara = hak DAN kewajiban → Pasal 27 ayat (3). Kalau kata kuncinya "pertahanan dan keamanan" → Pasal 30.'],
+ ['BUKAN termasuk nilai dasar bela negara', ['BUKAN', 'nilai dasar bela negara'], 'Soal "BUKAN": cari satu pilihan yang negatif/bertentangan.'],
+ ['pegawai pengolah data di instansi', ['paling tepat', 'pengolah data', 'instansi pemerintah'], 'Bela negara untuk ASN = sesuai profesi. Pengolah data → jaga data.'],
+ ['ancaman nonmiliter yang berasal dari dalam negeri', ['nonmiliter', 'dalam negeri'], 'Nonmiliter = tanpa senjata (narkoba, hoaks, siber, ekonomi).'],
+ ['Kampung tempat tinggalmu terkena banjir', ['banjir', 'libur kerja', 'bela negara'], 'Bela negara tidak harus militer: membantu sesama saat bencana sesuai kemampuan.'],
+ ['ancaman militer, yang berkedudukan sebagai komponen utama', ['ancaman militer', 'komponen utama'], 'Ancaman militer → komponen utama = TNI.'],
+ ['Sistem pertahanan dan keamanan yang dianut Indonesia', ['Pasal 30 ayat (2)', 'Sistem pertahanan dan keamanan'], 'Pasal 30 ayat (2) = sishankamrata (rakyat semesta).'],
+ ['lembur menyelesaikan data penerima bantuan bencana', ['data penerima bantuan bencana', 'besok pagi'], 'Kepentingan masyarakat di atas kepentingan pribadi = rela berkorban.'],
+ ['Nilai dasar bela negara diatur dalam', ['Nilai dasar bela negara'], 'Nilai dasar bela negara → UU 23/2019 (PSDN).'],
+ ['Hari Bela Negara diperingati', ['Hari Bela Negara'], '19 Desember, mengenang PDRI 1948.'],
+ ['melatarbelakangi penetapan Hari Bela Negara', ['Hari Bela Negara', 'melatarbelakangi'], 'Hari Bela Negara ← PDRI (Agresi Militer II, 1948).'],
+ ['bela negara di lingkungan pendidikan', ['lingkungan pendidikan'], 'Bela negara sesuai peran: pelajar = belajar jujur dan sungguh-sungguh.'],
+ ['Contoh ancaman militer adalah', ['ancaman militer'], 'Militer = ada senjata/kekuatan bersenjata yang terorganisasi.'],
+ ['ajakan tidak membayar pajak sebagai bentuk protes', ['tidak membayar pajak', 'protes'], 'Kritik boleh, kewajiban tetap jalan: aspirasi lewat jalur resmi.'],
+ ['bela negara di bidang ekonomi', ['bidang ekonomi'], 'Ekonomi → produk dalam negeri + pajak.'],
+ ['TNI dan Polri berkedudukan sebagai kekuatan utama, sedangkan rakyat sebagai', ['kekuatan utama', 'rakyat sebagai'], 'TNI-Polri utama, rakyat pendukung.'],
+ ['Warga negara yang secara sukarela mendaftar dan dilatih', ['sukarela', 'dilatih', 'komponen utama'], 'Sukarela + dilatih = Komponen Cadangan.'],
+ ['Peretasan terhadap basis data kependudukan', ['Peretasan', 'basis data'], 'Peretasan = siber = nonmiliter.'],
+ ['pegawai yang mengelola data penting negara', ['mengelola data penting negara', 'paling tepat'], 'Sesuai profesi: jaga kerahasiaan & keamanan data.'],
+ ['Menjelang pemilu, beredar pesan berantai', ['pesan berantai', 'memecah belah'], 'Hoaks → cek, jangan sebar, luruskan.'],
+ ["Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan", ['usaha pertahanan dan keamanan negara'], '"Pertahanan dan keamanan" → Pasal 30 ayat (1).'],
+ ['bela negara secara nonfisik bagi warga biasa', ['nonfisik', 'warga biasa'], 'Nonfisik = tanpa angkat senjata: pajak, belajar, jaga persatuan.'],
+ ['Pertempuran heroik yang kemudian diperingati sebagai Hari Pahlawan', ['Hari Pahlawan'], 'Hari Pahlawan 10 November ← Pertempuran Surabaya.'],
+ ["rela berkorban untuk bangsa dan negara' dalam kehidupan sehari-hari ASN", ['rela berkorban', 'ASN'], 'Rela berkorban = mau ditugaskan di mana pun negara butuh.'],
+ ['menggabungkan unsur militer dan nonmiliter', ['menggabungkan', 'militer dan nonmiliter'], 'Gabungan = hibrida.'],
+ ['Akun media sosial instansi Anda diserang hoaks', ['hoaks', 'memecah belah antarsuku', 'pengelola media sosial instansi'], 'Hoaks SARA → klarifikasi data resmi + koordinasi + lapor.'],
+ ['komponen pertahanan negara yang terdiri atas warga negara yang secara sukarela', ['secara sukarela', 'dilatih', 'komponen utama'], 'Sukarela + dilatih = Komponen Cadangan.'],
+ ['ancaman nonmiliter berdimensi ekonomi', ['nonmiliter', 'ekonomi'], 'Ekonomi + nonmiliter → ketergantungan impor.'],
+ ['Pasal 30 ayat (2) UUD 1945 menyatakan', ['Pasal 30 ayat (2)', 'sistem'], 'Pasal 30 ayat (2) = sishankamrata.'],
+ ['server instansi menyimpan data pribadi warga tanpa enkripsi', ['data pribadi warga', 'tanpa enkripsi', 'bidang siber'], 'Temuan celah → lapor ke pengelola + usul pengamanan.'],
+ ['Hak dan kewajiban warga negara untuk ikut serta dalam upaya pembelaan negara diatur', ['Hak dan kewajiban', 'pembelaan negara'], 'Pembelaan negara → Pasal 27 ayat (3).'],
+ ['Kantor masih harus melayani warga yang mengurus dokumen', ['dokumen yang hilang', 'sebagai ASN'], 'ASN → bela negara lewat layanan terbaik saat krisis.'],
+ ['mendahulukan kepentingan bangsa di atas kepentingan pribadi', ['mendahulukan kepentingan bangsa', 'kepentingan pribadi'], 'Mendahulukan bangsa = rela berkorban.'],
+ ["negara tidak berpihak pada rakyat", ['tidak membayar pajak', 'sikap yang tepat'], 'Kritik lewat saluran sah, pajak tetap dibayar.'],
+ ['Pertempuran yang menjadi dasar peringatan Hari Pahlawan', ['Hari Pahlawan 10 November'], '10 November 1945 = Surabaya.'],
+ ['bela negara di era digital bagi ASN', ['era digital', 'ASN', 'PALING TEPAT'], 'Digital → data aman, anti hoaks, inovasi layanan.'],
+ ['yang tergolong ancaman militer', ['ancaman militer'], 'Cari yang melibatkan kekuatan bersenjata (kapal perang).'],
+ ['menolak pembangunan pos keamanan perbatasan', ['menolak', 'khawatir lahannya diambil', 'ASN setempat'], 'Jembatani dua kepentingan lewat dialog.'],
+ ['mengoordinasikan keamanan siber nasional', ['keamanan siber nasional'], 'Siber nasional → BSSN.'],
+ ['TIDAK mencerminkan nilai bela negara', ['TIDAK'], 'Soal "TIDAK": cari satu-satunya perilaku negatif.'],
+ ['Tujuan utama pertahanan negara menurut UU Nomor 3 Tahun 2002', ['Tujuan utama pertahanan negara'], 'Kedaulatan + keutuhan wilayah + keselamatan bangsa.'],
+ ["informasi rahasia' tentang rencana serangan", ['pesan berantai', 'diminta menyebarkannya'], 'Pesan meresahkan tanpa sumber → jangan sebar, cek, lapor.'],
+ ['Salah satu nilai dasar bela negara adalah', ['nilai dasar bela negara'], '5 nilai: cinta tanah air, sadar berbangsa, setia Pancasila, rela berkorban, kemampuan awal bela negara.'],
+ ['aplikasi gratis dari pihak asing yang meminta akses penuh', ['pihak asing', 'akses penuh', 'basis data penduduk'], 'Data penduduk = kedaulatan data → tolak akses penuh.'],
+ ['melalui pendidikan kewarganegaraan diatur sebagai salah satu bentuk', ['pendidikan kewarganegaraan', 'selain'], 'UU 3/2002 Pasal 9 ayat (2): 4 bentuk keikutsertaan.']
+]
+};
+
+</script>
+<script>
+// Penjelasan interaktif: animasi langkah demi langkah, tebak pola, tap kata kunci, urutkan jawaban TKP.
+// Dipakai app.js lewat window.INT.
+{
+const G = window.GEN, ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', L5 = 'ABCDE';
+const REG = {}; let uid = 0;
+const fmt = n => Number.isInteger(n) ? n.toLocaleString('id-ID') : n.toLocaleString('id-ID', {maximumFractionDigits: 2});
+const rp = n => 'Rp' + fmt(n);
+const num = s => { s = String(s).trim().replace(/^rp/i, '').replace(/\s/g, ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, ''); return Number(s.replace(',', '.')); };
+const plain = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '');
+const sgn = d => (d >= 0 ? '+' : '−') + fmt(Math.abs(d));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Tipe yang ikut tahap 1
+const PLAY = ['tiu-der', 'tiu-cer', 'tiu-ser', 'tiu-anf', 'tiu-mat'];
+const GUESS = ['tiu-der', 'tiu-cer', 'tiu-ser'];
+const KW = ['twk-bn'];
+const RANK = ['tkp-pel'];
+
+// ================= PEMUTAR LANGKAH =================
+// step = {st: html panggung, cap: html keterangan, ask?: {p, a, hint, letter?, pick?}}
+function player(steps, title) {
+  const id = 'vz' + (++uid); REG[id] = {steps, i: 0, solved: {}};
+  return `<div class="vz" id="${id}"><div class="vz-hd"><b>${title || 'Lihat langkahnya'}</b><span class="vz-n"></span></div><div class="vz-st"></div><div class="vz-cap"></div><div class="vz-ask"></div>
+  <div class="vz-ctl"><button class="vz-b" data-vz="prev" aria-label="Langkah sebelumnya">‹ Mundur</button><button class="vz-b" data-vz="play" aria-label="Putar otomatis">▶ Putar</button><button class="vz-b" data-vz="again" aria-label="Ulang dari awal">↺ Ulang</button><button class="vz-b pri" data-vz="next">Lanjut ›</button></div></div>`;
+}
+function show(el) {
+  const R = REG[el.id]; if (!R) return; const s = R.steps[R.i], n = R.steps.length;
+  el.querySelector('.vz-st').innerHTML = s.st || '';
+  el.querySelector('.vz-cap').innerHTML = s.cap || '';
+  el.querySelector('.vz-n').textContent = `Langkah ${R.i + 1}/${n}`;
+  const ask = el.querySelector('.vz-ask'), nx = el.querySelector('[data-vz="next"]');
+  el.querySelector('[data-vz="prev"]').disabled = R.i === 0;
+  nx.textContent = R.i === n - 1 ? 'Selesai ✓' : 'Lanjut ›'; nx.disabled = R.i === n - 1;
+  if (s.ask && !R.solved[R.i]) {
+    nx.disabled = true; stopPlay(el);
+    if (s.ask.pick) { ask.innerHTML = `<div class="vz-q">${s.ask.p}</div><div class="vz-fb"></div>`;
+      el.querySelectorAll('.vz-st [data-pick]').forEach(b => b.onclick = () => { const ok = +b.dataset.pick === s.ask.a; b.classList.add(ok ? 'okp' : 'nop');
+        el.querySelector('.vz-fb').innerHTML = ok ? '<span class="good">Tepat!</span>' : `<span class="bad">Belum. ${s.ask.hint || 'Lihat lagi elemen yang belum dicoret.'}</span>`;
+        if (ok) { R.solved[R.i] = 1; nx.disabled = R.i === n - 1; } }); }
+    else { ask.innerHTML = `<div class="vz-q">${s.ask.p}</div><form class="vz-in"><input inputmode="${s.ask.letter ? 'text' : 'decimal'}" autocomplete="off" placeholder="${s.ask.letter ? 'huruf' : 'angka'}" aria-label="Jawaban lu"><button class="vz-b pri">Cek</button><button type="button" class="vz-b" data-vz="reveal">Kasih tau</button></form><div class="vz-fb"></div>`;
+      const fm = ask.querySelector('form'), inp = fm.querySelector('input'), fb = ask.querySelector('.vz-fb');
+      const pass = (txt) => { R.solved[R.i] = 1; fb.innerHTML = txt; nx.disabled = R.i === n - 1; inp.disabled = true; nx.focus(); };
+      fm.onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return;
+        const ok = s.ask.letter ? (v.toUpperCase() === String(s.ask.a) || num(v) === ABC.indexOf(s.ask.a) + 1) : Math.abs(num(v) - s.ask.a) < 1e-6;
+        if (ok) pass(`<span class="good">Benar! ${s.ask.after || ''}</span>`);
+        else { fb.innerHTML = `<span class="bad">Belum pas.</span> ${s.ask.hint || ''}`; inp.select(); } };
+      fm.querySelector('[data-vz="reveal"]').onclick = () => pass(`Jawabannya <b>${s.ask.letter ? s.ask.a : fmt(s.ask.a)}</b>. ${s.ask.after || ''}`);
+    }
+  } else ask.innerHTML = s.ask ? `<div class="vz-q done">✓ ${s.ask.p}</div>` : '';
+}
+function stopPlay(el) { const R = REG[el.id]; if (R && R.tm) { clearInterval(R.tm); R.tm = null; const b = el.querySelector('[data-vz="play"]'); if (b) b.textContent = '▶ Putar'; } }
+function bind(root) {
+  (root || document).querySelectorAll('.vz').forEach(el => {
+    if (el.dataset.b) return; el.dataset.b = 1; const R = REG[el.id]; if (!R) return; show(el);
+    el.querySelector('.vz-ctl').onclick = e => { const b = e.target.closest('[data-vz]'); if (!b) return; const a = b.dataset.vz;
+      if (a === 'next' && R.i < R.steps.length - 1) { R.i++; show(el); }
+      else if (a === 'prev' && R.i > 0) { stopPlay(el); R.i--; show(el); }
+      else if (a === 'again') { stopPlay(el); R.i = 0; R.solved = {}; show(el); }
+      else if (a === 'play') { if (R.tm) return stopPlay(el); b.textContent = '❚❚ Jeda';
+        R.tm = setInterval(() => { const s = R.steps[R.i]; if (!el.isConnected || R.i >= R.steps.length - 1 || (s.ask && !R.solved[R.i])) return stopPlay(el); R.i++; show(el); }, 2600); } };
+  });
+}
+
+// ================= DERET =================
+function parseSeq(q) {
+  const head = q.q.split('<br>')[0].replace(/,\s*\.\.\.\s*$/, ''); const it = head.split(', ').map(x => x.trim());
+  const let_ = /^[A-Z]$/.test(it[0]);
+  return {items: it, let_, s: let_ ? it.map(c => ABC.indexOf(c) + 1) : it.map(num), ansRaw: plain(q.opts[q.a]), ans: let_ ? ABC.indexOf(plain(q.opts[q.a])) + 1 : num(plain(q.opts[q.a]))};
+}
+// grid: item i di kolom 2i+1, celah (i,i+1) di kolom 2i+2
+function seqGrid(P, rows, o = {}) {
+  const n = P.items.length, cols = `repeat(${n}, var(--it) var(--gp)) var(--it)`; let h = '';
+  P.items.forEach((x, i) => h += `<div class="vi ${o.cls ? o.cls(i) : ''}" style="grid-column:${2 * i + 1};grid-row:1">${x}</div>`);
+  h += `<div class="vi q ${o.reveal ? 'ok nw' : ''}" style="grid-column:${2 * n + 1};grid-row:1">${o.reveal ? P.ansRaw : '?'}</div>`;
+  rows.forEach((r, ri) => r.cells.forEach(c => h += `<div class="vl ${r.cls || ''} ${r.nw ? 'nw' : ''} ${c.cls || ''}" style="grid-column:${c.col};grid-row:${ri + 2};--d:${c.d || 0}">${c.t}</div>`));
+  return `<div class="vgrid" style="grid-template-columns:${cols}">${h}</div>`;
+}
+const gapRow = (vals, from = 0, cls, nw) => ({cls, nw, cells: vals.map((v, i) => ({col: 2 * (i + from) + 2, t: v, d: i}))});
+const midRow = (vals, from = 1, cls, nw) => ({cls, nw, cells: vals.map((v, i) => ({col: 2 * (i + from) + 1, t: v, d: i}))});
+function deretSteps(q) {
+  const P = parseSeq(q), s = P.s, n = s.length, sub = q.sub; if (s.some(isNaN) || isNaN(P.ans)) return null;
+  const d = s.slice(1).map((x, i) => x - s[i]); const steps = [];
+  const nRow = P.let_ ? [midRow(s.map(x => x), 0, 'num')] : [];
+  const look = (() => { const up = d.filter(x => x > 0).length, dn = d.filter(x => x < 0).length;
+    if (up && dn) return 'Angkanya <b>naik-turun</b> → biasanya deret lompat (pisah posisi ganjil & genap) atau dua operasi bergantian.';
+    const rat = s.slice(1).every((x, i) => s[i] > 0 && x / s[i] >= 1.8); if (rat) return 'Angkanya <b>membesar cepat</b> → curigai ada perkalian.';
+    return 'Angkanya naik <b>pelan dan rapi</b> → mulai dari cek selisih.'; })();
+  steps.push({st: seqGrid(P, nRow), cap: `${P.let_ ? 'Ini deret <b>huruf</b>. Langkah pertama: ubah tiap huruf jadi angka (A=1, B=2, ...). Hafalan bantu: E=5, J=10, O=15, T=20, Y=25.<br>' : ''}Jangan langsung ngitung. Lihat sekilas dulu: ${look}`});
+  const dRow = gapRow(d.map(sgn), 0, 'df', true), dRowOld = {...dRow, nw: false};
+  const finalAsk = (rows, cap) => steps.push({st: seqGrid(P, rows), cap, ask: {p: `Giliran lu: ${P.let_ ? 'huruf' : 'bilangan'} berikutnya?`, a: P.let_ ? P.ansRaw : P.ans, letter: P.let_, hint: 'Pakai pola yang baru ketemu ke angka terakhir.'}});
+  const done = rows => steps.push({st: seqGrid(P, rows, {reveal: true}), cap: `Jawabannya <b>${P.ansRaw}</b>. Ingat urutan ceknya: selisih → selisih bertingkat → kali → lompat → kuadrat.`});
+  const lompat = () => { const odd = s.filter((_, i) => i % 2 === 0), ev = s.filter((_, i) => i % 2 === 1);
+    const dO = odd.slice(1).map((x, i) => x - odd[i]), dE = ev.slice(1).map((x, i) => x - ev[i]);
+    const cls = i => i % 2 ? 'gE' : 'gO';
+    const rO = {cls: 'gO', nw: true, cells: dO.map((v, i) => ({col: 4 * i + 3, t: sgn(v), d: i}))}, rE = {cls: 'gE', nw: true, cells: dE.map((v, i) => ({col: 4 * i + 5, t: sgn(v), d: i}))};
+    steps.push({st: seqGrid(P, nRow, {cls}), cap: 'Warnai posisi <b class="cO">ganjil</b> dan <b class="cE">genap</b>. Anggap ini dua deret terpisah yang disisipkan.'});
+    steps.push({st: seqGrid(P, [...nRow, rO], {cls}), cap: `Deret <b class="cO">ganjil</b>: ${odd.join(', ')} → polanya ${sgn(dO[0])}.`});
+    steps.push({st: seqGrid(P, [...nRow, {...rO, nw: false}, rE], {cls}), cap: `Deret <b class="cE">genap</b>: ${ev.join(', ')} → polanya ${sgn(dE[0])}.<br>Soal berikutnya ada di posisi ke-${n + 1} (${(n + 1) % 2 ? 'ganjil' : 'genap'}).`});
+    const rows = [...nRow, {...rO, nw: false}, {...rE, nw: false}]; finalAsk(rows, 'Lanjutkan deret yang posisinya sesuai.'); done(rows); };
+  if (sub === 3 || (sub === 9 && new Set(d).size > 1)) { lompat(); return steps; }
+  if (sub === 2) { const r = s[1] / s[0]; const row = gapRow(d.map((_, i) => '×' + fmt(s[i + 1] / s[i])), 0, 'df', true);
+    steps.push({st: seqGrid(P, [row]), cap: `Selisihnya membesar cepat, jadi cek <b>pembagian</b>: tiap angka = angka sebelumnya <b>×${fmt(r)}</b>.`});
+    finalAsk([{...row, nw: false}], `Polanya ×${fmt(r)}. Kalikan angka terakhir.`); done([{...row, nw: false}]); return steps; }
+  if (sub === 5) { const m = s[1] / s[0], p = s[2] - s[1]; const lab = d.map((_, i) => i % 2 === 0 ? '×' + fmt(m) : sgn(p));
+    const row = gapRow(lab, 0, 'df', true);
+    steps.push({st: seqGrid(P, [dRow]), cap: 'Selisihnya tidak beraturan, tapi coba lihat berpasangan...'});
+    steps.push({st: seqGrid(P, [row]), cap: `Ada <b>dua operasi bergantian</b>: ${lab[0]} lalu ${lab[1]}, ulang terus. Berikutnya giliran <b>${(n - 1) % 2 === 0 ? '×' + fmt(m) : sgn(p)}</b>.`});
+    finalAsk([{...row, nw: false}], 'Pakai operasi yang gilirannya berikutnya.'); done([{...row, nw: false}]); return steps; }
+  if (sub === 6) { const row = midRow(s.slice(2).map((x, i) => `${s[i]}+${s[i + 1]}`), 2, 'df sm', true);
+    steps.push({st: seqGrid(P, [dRow]), cap: 'Selisihnya ikut membesar dan angkanya mirip angka di deret itu sendiri...'});
+    steps.push({st: seqGrid(P, [row]), cap: 'Ternyata tiap angka = <b>jumlah dua angka sebelumnya</b> (Fibonacci).'});
+    finalAsk([{...row, nw: false}], `Jumlahkan dua angka terakhir: ${s[n - 2]} + ${s[n - 1]}.`); done([{...row, nw: false}]); return steps; }
+  if (sub === 4) { let k0 = 1, c = 0;
+    for (let k = 1; k < 20; k++) { const cc = s[0] - k * k; if (s.every((x, i) => x === (k + i) ** 2 + cc)) { k0 = k; c = cc; break; } }
+    const row = midRow(s.map((_, i) => `${k0 + i}²${c ? (c > 0 ? '+' + c : '−' + (-c)) : ''}`), 0, 'df sm', true);
+    steps.push({st: seqGrid(P, [dRow]), cap: `Selisihnya ${d.join(', ')}: naik 2 terus (bilangan ganjil berurutan) → ciri khas <b>angka kuadrat</b>.`});
+    steps.push({st: seqGrid(P, [{...dRow, nw: false}, row]), cap: `Cocokkan ke kuadrat: ${k0}², ${k0 + 1}², ${k0 + 2}², ...${c ? ` lalu ${c > 0 ? 'ditambah ' + c : 'dikurangi ' + (-c)}` : ''}.`});
+    finalAsk([{...dRow, nw: false}, {...row, nw: false}], `Berikutnya ${k0 + n}²${c ? (c > 0 ? ' + ' + c : ' − ' + (-c)) : ''}.`); done([{...row, nw: false}]); return steps; }
+  if (sub === 7) { const m = (s[2] - s[1]) / (s[1] - s[0]), c = s[1] - s[0] * m; const lab = `×${m}${c >= 0 ? '+' + c : '−' + (-c)}`;
+    const row = gapRow(d.map(() => lab), 0, 'df', true);
+    steps.push({st: seqGrid(P, [dRow]), cap: `Selisih: ${d.join(', ')}. Tidak tetap, dan tidak pas dikali juga (${s[1]} ÷ ${s[0]} bukan bilangan bulat yang sama terus).`});
+    steps.push({st: seqGrid(P, [row]), cap: `Coba gabungan: ${s[0]} × ${m} ${c >= 0 ? '+ ' + c : '− ' + (-c)} = ${s[1]}. Cek lagi: ${s[1]} × ${m} ${c >= 0 ? '+ ' + c : '− ' + (-c)} = ${s[2]}. Cocok! Polanya <b>${lab}</b>.`});
+    finalAsk([{...row, nw: false}], `Terapkan ${lab} ke ${s[n - 1]}.`); done([{...row, nw: false}]); return steps; }
+  // selisih (0, 1, 8, 9-tetap)
+  steps.push({st: seqGrid(P, [...nRow, dRow]), cap: `Cek 1 – <b>selisih</b> tiap dua angka: ${d.map(sgn).join(', ')}.${new Set(d).size === 1 ? ` Sama semua: <b>${sgn(d[0])}</b>!` : ' Tidak sama, lanjut cek berikutnya.'}`});
+  if (new Set(d).size === 1) { finalAsk([...nRow, dRowOld], `Tinggal ${P.let_ ? 'angka huruf terakhir' : 'angka terakhir'} ${sgn(d[0])}.`); done([...nRow, dRowOld]); return steps; }
+  const d2 = d.slice(1).map((x, i) => x - d[i]), ratio = d.slice(1).every((x, i) => d[i] && x / d[i] === d[1] / d[0]);
+  if (sub === 8 || (ratio && new Set(d2).size > 1)) { const k = d[1] / d[0]; const row = midRow(d.slice(1).map(() => '×' + k), 1, 'd2', true);
+    steps.push({st: seqGrid(P, [dRowOld, row]), cap: `Cek 2 – bandingkan selisihnya: ${d.join(', ')} → tiap selisih <b>dikali ${k}</b>.`});
+    steps.push({st: seqGrid(P, [dRowOld, {...row, nw: false}]), cap: 'Cari selisih berikutnya dulu.', ask: {p: 'Selisih berikutnya berapa?', a: d[d.length - 1] * k, hint: `${d[d.length - 1]} × ${k}`}});
+    finalAsk([dRowOld, {...row, nw: false}], `Angka terakhir + selisih baru (${fmt(d[d.length - 1] * k)}).`); done([dRowOld, {...row, nw: false}]); return steps; }
+  const row = midRow(d2.map(sgn), 1, 'd2', true);
+  steps.push({st: seqGrid(P, [dRowOld, row]), cap: `Cek 2 – <b>selisih dari selisih</b>: ${d2.map(sgn).join(', ')}.${new Set(d2).size === 1 ? ' Tetap! Ini deret bertingkat.' : ''}`});
+  steps.push({st: seqGrid(P, [dRowOld, {...row, nw: false}]), cap: 'Cari selisih berikutnya dulu.', ask: {p: 'Selisih berikutnya berapa?', a: d[d.length - 1] + d2[d2.length - 1], hint: `${d[d.length - 1]} ${sgn(d2[d2.length - 1])}`}});
+  finalAsk([dRowOld, {...row, nw: false}], 'Angka terakhir + selisih baru.'); done([dRowOld, {...row, nw: false}]); return steps;
+}
+
+// ================= SOAL CERITA =================
+function markQ(q, nums) {
+  let t = q.q; const k = Math.max(t.lastIndexOf('. '), t.lastIndexOf('! '));
+  t = (k >= 0 ? t.slice(0, k + 1) + ' ' : '') + '<mark class="qk">' + t.slice(k + 2 > 1 ? k + 2 : 0) + '</mark>';
+  if (nums) t = t.replace(/(Rp\d{1,3}(?:\.\d{3})*|\d+(?:,\d+)?\s?(?:%|km\/jam|km|hari|orang|bulan|tahun)?)/g, '<mark class="qn">$1</mark>');
+  return `<div class="vq">${t}</div>`;
+}
+const chips = arr => `<div class="vchips">${arr.map((c, i) => `<span class="vchip nw" style="--d:${i}"><b>${c[0]}</b> = ${c[1]}</span>`).join('')}</div>`;
+const bar = (w, lab, cls = '', anim) => `<div class="vbar ${cls}"><i style="width:${w}%;${anim ? `animation:vzGrow ${anim}s linear both` : ''}"></i><span>${lab}</span></div>`;
+function ceritaSteps(q) {
+  const v = q.vz; if (!v) return null; const S = [];
+  const s1 = {st: markQ(q), cap: 'Langkah 1: <b>baca pertanyaannya dulu</b> (kalimat terakhir, yang disorot). Jadi lu tahu angka mana yang penting.'};
+  if (v.k === 'jarak') {
+    S.push(s1, {st: markQ(q, 1) + chips([['J (jarak)', v.J + ' km'], ['K (kecepatan)', v.K + ' km/jam'], ['W (waktu)', '?']]), cap: 'Langkah 2: tandai angkanya, kasih <b>kode singkat</b>. Yang ditanya W.'},
+      {st: `<div class="road"><div class="car">🚗</div><span class="rs">0 km</span><span class="re">${v.J} km</span></div>${tri('W')}`, cap: `Rumus segitiga <b>J = K × W</b>. Tutup yang ditanya (W) → sisanya <b>J ÷ K</b>. Mobilnya jalan ${v.K} km tiap jam sampai ${v.J} km.`},
+      {st: tri('W'), cap: 'Sekarang hitung.', ask: {p: `${v.J} ÷ ${v.K} = ? (jam, boleh pakai koma)`, a: v.W, hint: `Berapa kali ${v.K} supaya jadi ${v.J}?`}},
+      {st: tri('W'), cap: `${fmt(v.W)} jam${v.W % 1 ? ` = ${Math.floor(v.W)} jam 30 menit (0,5 jam = 30 menit)` : ''}. Jawabannya <b>${plain(q.opts[q.a])}</b>.`});
+    return S; }
+  if (v.k === 'kerja') { const T = Math.max(v.a, v.b);
+    S.push(s1, {st: markQ(q, 1) + chips([[`a (${v.A})`, v.a + ' hari'], [`b (${v.B})`, v.b + ' hari']]), cap: 'Langkah 2: ambil dua angka waktunya.'},
+      {st: `<div class="vbars">${bar(100, `${v.A}: ${v.a} hari`, 'b1', v.a / T * 3)}${bar(100, `${v.B}: ${v.b} hari`, 'b2', v.b / T * 3)}${bar(100, `Bareng: ${fmt(v.ans)} hari`, 'b3', v.ans / T * 3)}</div>`, cap: `Lihat: kerja bareng <b>selalu lebih cepat dari yang paling cepat</b> (${Math.min(v.a, v.b)} hari). Ini buat cek jawaban masuk akal.`},
+      {st: `<div class="vf">(a × b) ÷ (a + b)</div>`, cap: 'Rumus cepat 2 orang kerja bareng.', ask: {p: `a × b = ${v.a} × ${v.b} = ?`, a: v.a * v.b}},
+      {st: `<div class="vf">(${v.a * v.b}) ÷ (a + b)</div>`, cap: 'Sekarang penyebutnya.', ask: {p: `a + b = ${v.a} + ${v.b} = ?`, a: v.a + v.b}},
+      {st: `<div class="vf">${v.a * v.b} ÷ ${v.a + v.b}</div>`, cap: 'Tinggal bagi.', ask: {p: `${v.a * v.b} ÷ ${v.a + v.b} = ?`, a: v.ans, after: `Jadi ${fmt(v.ans)} hari.`}});
+    return S; }
+  if (v.k === 'diskon') { const w1 = 100 - v.p, w2 = w1 * (100 - v.q) / 100;
+    S.push(s1, {st: markQ(q, 1) + chips([['Harga', rp(v.h)], ['Diskon 1', v.p + '%'], ['Diskon 2', v.q + '% dari harga baru']]), cap: 'Langkah 2: ambil angkanya.'},
+      {st: `<div class="vbars">${bar(100, rp(v.h), 'b1')}${bar(w1, `bayar ${w1}%`, 'b2 nw')}</div>`, cap: `Diskon ${v.p}% artinya lu <b>bayar ${w1}%</b>.`, ask: {p: `${w1}% × ${rp(v.h)} = ? (tulis angkanya aja)`, a: v.h1, hint: `Cari 10% dulu: ${rp(v.h / 10)}.`}},
+      {st: `<div class="vbars">${bar(100, rp(v.h), 'b1')}${bar(w1, rp(v.h1), 'b2')}${bar(w2, `bayar ${100 - v.q}% lagi`, 'b3 nw')}</div>`, cap: `Diskon kedua dihitung dari <b>${rp(v.h1)}</b>, bukan dari harga awal.`, ask: {p: `${100 - v.q}% × ${rp(v.h1)} = ?`, a: v.ans}},
+      {st: `<div class="vbars">${bar(100, rp(v.h), 'b1')}${bar(w2, rp(v.ans), 'b3')}${bar(100 - v.p - v.q, `jebakan: diskon ${v.p + v.q}%`, 'bx')}</div>`, cap: `Jawaban: <b>${rp(v.ans)}</b>. Jebakannya: menjumlah diskon jadi ${v.p + v.q}% → ${rp(v.h * (100 - v.p - v.q) / 100)}. Itu salah.`});
+    return S; }
+  if (v.k === 'untungP' || v.k === 'untungJ') { const u = v.jual - v.m;
+    S.push(s1, {st: markQ(q, 1) + chips(v.k === 'untungP' ? [['Beli', rp(v.m)], ['Jual', rp(v.jual)], ['% untung', '?']] : [['Beli', rp(v.m)], ['Untung', v.p + '%'], ['Jual', '?']]), cap: 'Langkah 2: kasih kode.'},
+      {st: `<div class="vbars">${bar(100 / (1 + v.p / 100), 'harga beli', 'b1')}${bar(100, `beli + untung`, 'b2 nw')}</div>`, cap: 'Persen untung <b>selalu dibandingkan dengan harga BELI</b>.'});
+    if (v.k === 'untungP') S.push({st: `<div class="vf">untung = jual − beli</div>`, cap: 'Cari untungnya dulu.', ask: {p: `${rp(v.jual)} − ${rp(v.m)} = ?`, a: u}},
+      {st: `<div class="vf">${rp(u)} ÷ ${rp(v.m)} × 100%</div>`, cap: 'Bagi dengan harga beli.', ask: {p: 'Berapa persen? (angkanya aja)', a: v.p, after: 'Jebakannya: dibagi harga jual.'}});
+    else S.push({st: `<div class="vf">${v.p}% × ${rp(v.m)}</div>`, cap: `Cari ${v.p}% dari harga beli. Trik: 10% = ${rp(v.m / 10)}.`, ask: {p: `${v.p}% × ${rp(v.m)} = ?`, a: u}},
+      {st: `<div class="vf">${rp(v.m)} + ${rp(u)}</div>`, cap: 'Harga jual = beli + untung.', ask: {p: 'Harga jualnya?', a: v.jual}});
+    return S; }
+  if (v.k === 'pekerja') { const cell = (c, r) => `<div class="area" style="--c:${Math.min(c, 24)};--r:${Math.min(r, 20)}">${'<i></i>'.repeat(Math.min(c, 24) * Math.min(r, 20))}</div>`;
+    S.push(s1, {st: markQ(q, 1) + chips([['Orang', v.n], ['Hari', v.d], ['Target hari', v.d2]]), cap: 'Langkah 2: kasih kode. Yang ditanya <b>TAMBAHAN</b> orang, bukan totalnya.'},
+      {st: `<div class="areas"><div>${cell(v.n, v.d)}<small>${v.n} orang × ${v.d} hari</small></div><div class="nw">${cell(v.tot, v.d2)}<small>? orang × ${v.d2} hari</small></div></div>`, cap: 'Total pekerjaannya sama (luas kotaknya sama). Hari lebih sedikit → orangnya harus lebih banyak. Ini <b>berbalik nilai</b>.'},
+      {st: `<div class="vf">orang × hari = tetap</div>`, cap: 'Hitung total pekerjaannya.', ask: {p: `${v.n} × ${v.d} = ?`, a: v.n * v.d}},
+      {st: `<div class="vf">${v.n * v.d} ÷ ${v.d2}</div>`, cap: 'Bagi dengan target hari.', ask: {p: `${v.n * v.d} ÷ ${v.d2} = ? (total orang)`, a: v.tot}},
+      {st: `<div class="vf">${v.tot} − ${v.n}</div>`, cap: 'Jangan berhenti di sini! Yang ditanya tambahannya.', ask: {p: `${v.tot} − ${v.n} = ?`, a: v.add, after: `Tambahan ${v.add} orang.`}});
+    return S; }
+  if (v.k === 'umur') { const k = v.m, sum2 = v.S - 2 * v.tt;
+    S.push(s1, {st: markQ(q, 1) + chips([['Anak', 'a'], ['Ayah', k + 'a'], ['Tahun lagi', v.tt], ['Jumlah nanti', v.S]]), cap: 'Langkah 2: pakai huruf untuk umur anak. Ayah = ' + k + ' kali anak = <b>' + k + 'a</b>.'},
+      {st: `<table class="rt vt"><tr><th></th><th>Sekarang</th><th>${v.tt} th lagi</th></tr><tr><td>Anak</td><td>a</td><td class="nw">a + ${v.tt}</td></tr><tr><td>Ayah</td><td>${k}a</td><td class="nw" style="--d:1">${k}a + ${v.tt}</td></tr></table>`, cap: `Tabel umur: <b>dua-duanya</b> nambah ${v.tt} tahun. Jumlahnya nanti ${v.S}: (a + ${v.tt}) + (${k}a + ${v.tt}) = ${v.S} → <b>${k + 1}a + ${2 * v.tt} = ${v.S}</b>.`},
+      {st: `<div class="vf">${k + 1}a = ${v.S} − ${2 * v.tt}</div>`, cap: 'Pindahkan angkanya.', ask: {p: `${v.S} − ${2 * v.tt} = ?`, a: sum2}},
+      {st: `<div class="vf">a = ${sum2} ÷ ${k + 1}</div>`, cap: 'Cari umur anak.', ask: {p: `${sum2} ÷ ${k + 1} = ?`, a: v.x}},
+      {st: `<div class="vf">Ayah = ${k} × ${v.x}</div>`, cap: 'Yang ditanya umur <b>AYAH</b>, jangan berhenti di umur anak.', ask: {p: `${k} × ${v.x} = ?`, a: k * v.x, after: `Ayah ${k * v.x} tahun. Trik kepepet: coba pilihan jawaban yang habis dibagi ${k}.`}});
+    return S; }
+  if (v.k === 'rasio') { const blk = (n, c, hl) => Array.from({length: n}, (_, i) => `<i class="${c} ${hl && i >= hl ? 'hl' : ''}"></i>`).join('');
+    S.push(s1, {st: markQ(q, 1) + chips([[v.A, v.a + ' bagian'], [v.B, v.b + ' bagian'], ['Selisih', rp(v.sel)]]), cap: 'Langkah 2: perbandingan = jumlah <b>bagian</b>.'},
+      {st: `<div class="blks"><div><span>${v.A}</span>${blk(v.a, 'b1')}</div><div><span>${v.B}</span>${blk(v.b, 'b2', v.a)}</div></div>`, cap: `Selisihnya = ${v.b} − ${v.a} = <b>${v.b - v.a} bagian</b> (kotak yang menyala) = ${rp(v.sel)}.`},
+      {st: `<div class="vf">1 bagian = ${rp(v.sel)} ÷ ${v.b - v.a}</div>`, cap: 'Cari nilai 1 bagian dulu. Ini kunci semua soal perbandingan.', ask: {p: `${rp(v.sel)} ÷ ${v.b - v.a} = ?`, a: v.u}},
+      {st: `<div class="blks"><div><span>Total</span>${blk(v.a + v.b, 'b3')}</div></div>`, cap: `Jumlah uang berdua = ${v.a} + ${v.b} = <b>${v.a + v.b} bagian</b>.`, ask: {p: `${v.a + v.b} × ${rp(v.u)} = ?`, a: (v.a + v.b) * v.u}});
+    return S; }
+  if (v.k === 'rata') { const up = v.m2 - v.m;
+    S.push(s1, {st: markQ(q, 1) + chips([['Orang lama', v.n], ['Rata-rata lama', v.m], ['Rata-rata baru', v.m2]]), cap: 'Langkah 2: kasih kode.'},
+      {st: `<div class="vbars">${Array.from({length: v.n}, (_, i) => bar(v.m, `${v.m}`, 'b1')).join('')}${bar(Math.min(100, v.x), `orang baru: ?`, 'b3 nw')}</div>`, cap: `Orang baru <b>menaikkan</b> rata-rata ${up} poin. Jadi nilainya = rata-rata baru + "sumbangan" ${up} poin ke tiap ${v.n} orang lama.`},
+      {st: `<div class="vf">${v.n} × ${up}</div>`, cap: 'Hitung sumbangannya dulu.', ask: {p: `${v.n} × ${up} = ?`, a: v.n * up}},
+      {st: `<div class="vf">${v.m2} + ${v.n * up}</div>`, cap: 'Tambahkan ke rata-rata baru.', ask: {p: `${v.m2} + ${v.n * up} = ?`, a: v.x, after: 'Cara ini jauh lebih cepat daripada menghitung total semua nilai.'}});
+    return S; }
+  if (v.k === 'bunga') { const th = v.m * v.p / 100;
+    S.push(s1, {st: markQ(q, 1) + chips([['Modal', rp(v.m)], ['Bunga', v.p + '% per tahun'], ['Lama', v.bl + ' bulan']]), cap: 'Langkah 2: perhatikan bunganya <b>per tahun</b>, tapi lamanya dalam <b>bulan</b>.'},
+      {st: `<div class="vf">${v.p}% × ${rp(v.m)}</div>`, cap: `Bunga 1 tahun dulu. Trik: 1% = ${rp(v.m / 100)}.`, ask: {p: 'Bunga 1 tahun = ? (angkanya aja)', a: th}},
+      {st: `<div class="vbars">${bar(100, '12 bulan', 'b1')}${bar(v.bl / 24 * 100, v.bl + ' bulan', 'b2 nw')}</div>`, cap: `${v.bl} bulan = ${v.bl}/12 tahun.`, ask: {p: `${rp(th)} × ${v.bl}/12 = ?`, a: v.bunga}},
+      {st: `<div class="vf">${rp(v.m)} + ${rp(v.bunga)}</div>`, cap: 'Yang ditanya <b>jumlah tabungan</b>, bukan bunganya saja.', ask: {p: 'Jumlah tabungan = ?', a: v.m + v.bunga}});
+    return S; }
+  return null;
+}
+function tri(hide) { return `<svg class="tri" viewBox="0 0 160 120" aria-hidden="true"><polygon points="80,8 152,112 8,112" fill="none" stroke="currentColor" stroke-width="2"/><line x1="44" y1="62" x2="116" y2="62" stroke="currentColor" stroke-width="2"/><line x1="80" y1="62" x2="80" y2="112" stroke="currentColor" stroke-width="2"/>
+  <text x="80" y="48" text-anchor="middle" class="${hide === 'J' ? 'hid' : ''}">J</text><text x="56" y="96" text-anchor="middle" class="${hide === 'K' ? 'hid' : ''}">K</text><text x="104" y="96" text-anchor="middle" class="${hide === 'W' ? 'hid' : ''}">W</text></svg>`; }
+
+// ================= GAMBAR (coret pilihan) =================
+const SHN = {arrow: 'panah', flag: 'bendera', tri: 'segitiga', sq: 'persegi', circ: 'lingkaran', pent: 'segi lima', hex: 'segi enam', diam: 'belah ketupat'};
+const nr = r => (((r || 0) % 360) + 360) % 360;
+const ATT = [
+  {k: 'f', n: 'isi/arsiran', v: F => F.f || 0, d: F => ['kosong', 'hitam penuh', 'arsiran'][F.f || 0]},
+  {k: 'n', n: 'jumlah', v: F => F.n || 1, d: F => `${F.n || 1} buah`},
+  {k: 's', n: 'bentuk', v: F => F.s, d: F => SHN[F.s] || F.s},
+  {k: 'm', n: 'posisi titik', v: F => F.m == null ? -1 : nr(F.m), d: () => 'sesuai arah putaran titik'},
+  {k: 'r', n: 'arah/rotasi', v: F => nr(F.r), d: () => 'sesuai arah putaran pola'}];
+function figSteps(q) {
+  if (!q.figF || !q.ansF) return null; const A = q.ansF, F = q.figF; let alive = F.map(() => 1); const S = [];
+  const optsH = (cross, nwSet = new Set(), pick) => `<div class="vopts">${F.map((x, i) => `<${pick ? 'button' : 'div'} class="vo ${cross[i] ? '' : 'x'} ${nwSet.has(i) ? 'nw' : ''}" ${pick && cross[i] ? `data-pick="${i}"` : ''}><b>${L5[i]}</b>${G.fig(x)}</${pick ? 'button' : 'div'}>`).join('')}</div>`;
+  const head = `<div class="vfig">${q.fig}</div>`;
+  let intro = 'Jangan lihat gambar utuh. Kita cek <b>satu elemen</b> per langkah dan coret pilihan yang salah.';
+  if (q.figSeq) { const ch = ATT.filter(a => new Set(q.figSeq.map(a.v)).size > 1).map(a => a.n); intro += `<br>Dari urutan gambarnya, yang berubah: <b>${ch.join(', ') || '-'}</b>. Yang tetap: ${ATT.filter(a => !ch.includes(a.n) && a.k !== 'm').map(a => a.n).join(', ')}.`; }
+  S.push({st: head + optsH(alive), cap: intro});
+  for (const a of ATT) { const kill = new Set(); F.forEach((x, i) => { if (alive[i] && a.v(x) !== a.v(A)) kill.add(i); });
+    if (!kill.size) continue; alive = alive.map((v, i) => kill.has(i) ? 0 : v);
+    S.push({st: head + optsH(alive, kill), cap: `Cek <b>${a.n}</b>: yang benar harus <b>${a.d(A)}</b>. Coret ${[...kill].map(i => L5[i]).join(', ')}.`});
+    if (alive.filter(Boolean).length === 1) break; }
+  S.push({st: head + optsH(alive, new Set(), true), cap: 'Sisa pilihan yang lolos semua cek.', ask: {pick: true, p: 'Giliran lu: tap jawabannya.', a: q.a}});
+  return S;
+}
+
+// ================= API =================
+function steps(q, t) { if (!PLAY.includes(t.id)) return null;
+  try { return t.id === 'tiu-der' ? deretSteps(q) : t.id === 'tiu-cer' ? ceritaSteps(q) : figSteps(q); } catch (e) { console.warn(e); return null; } }
+function how(q, t, open) {
+  const st = steps(q, t);
+  if (!st) return `<div class="how">${q.e}</div>`;
+  return player(st, 'Lihat langkahnya (interaktif)') + `<details class="vsum" ${open ? 'open' : ''}><summary>Ringkasan cara cepat</summary><div class="how">${q.e}</div></details>`;
+}
+// --- tebak pola / kata kunci sebelum menjawab ---
+function pre(t, q, root, onUnlock) {
+  const lq = root.querySelector('.lq'); if (!lq) return;
+  const lock = () => lq.classList.add('vlock'), unlock = () => { lq.classList.remove('vlock'); onUnlock && onUnlock(); };
+  if (KW.includes(t.id)) { const K = (window.KUNCI[t.id] || []).find(x => q.q.includes(x[0])); if (!K) return;
+    const qt = lq.querySelector('.qt'); const text = plain(q.q); const words = text.split(/(\s+)/);
+    // tandai kata yang termasuk frasa kunci
+    const key = new Array(words.length).fill(0); let pos = 0; const starts = words.map(w => { const p = pos; pos += w.length; return p; });
+    K[1].forEach(ph => { const at = text.indexOf(ph); if (at < 0) return; words.forEach((w, i) => { if (w.trim() && starts[i] < at + ph.length && starts[i] + w.length > at) key[i] = 1; }); });
+    qt.innerHTML = words.map((w, i) => w.trim() ? `<span class="kw" data-i="${i}">${w}</span>` : w).join('');
+    const bar = document.createElement('div'); bar.className = 'vpre';
+    bar.innerHTML = `<b>Tap kata kunci dulu.</b> Kata mana di soal yang nunjukin jawabannya? <span class="vpre-b"><button class="vz-b pri" data-k="cek">Cek kata kunci</button><button class="vz-b" data-k="skip">Lewati</button></span><div class="vpre-fb"></div>`;
+    lq.prepend(bar); lock();
+    qt.onclick = e => { const s = e.target.closest('.kw'); if (s && !bar.dataset.done) s.classList.toggle('sel'); };
+    bar.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; bar.dataset.done = 1; bar.querySelector('.vpre-b').remove();
+      if (b.dataset.k === 'cek') { let hit = 0, tot = 0;
+        qt.querySelectorAll('.kw').forEach(s => { const k = key[+s.dataset.i], sel = s.classList.contains('sel'); if (k) { tot++; if (sel) hit++; } s.classList.remove('sel'); s.classList.add(k ? (sel ? 'hit' : 'miss') : sel ? 'extra' : 'off'); });
+        bar.querySelector('.vpre-fb').innerHTML = `Lu nemu <b>${hit}</b> dari ${tot} kata kunci. <span class="vlg"><i class="hit">hijau</i> = ketemu, <i class="miss">kuning</i> = kelewat</span><br>💡 ${K[2]}`; }
+      unlock(); };
+    return; }
+  if (!GUESS.includes(t.id) || q.sub == null || !q.subN) return;
+  const all = (G.SUBS[{'tiu-der': 'deret', 'tiu-cer': 'cerita', 'tiu-ser': 'serial'}[t.id]] || []).filter(x => x !== q.subN);
+  const ch = shuffle([q.subN, ...shuffle(all).slice(0, 2)]);
+  const tag = [...root.querySelectorAll('.navbar .pill.b')]; tag.forEach(x => x.style.visibility = 'hidden');
+  const bar = document.createElement('div'); bar.className = 'vpre';
+  bar.innerHTML = `<b>Tebak pola dulu (5 detik):</b> soal ini pakai pola apa? <div class="vchoice">${ch.map(c => `<button class="vz-b" data-g="${c}">${c}</button>`).join('')}<button class="vz-b ghost" data-g="">Lewati</button></div><div class="vpre-fb"></div>`;
+  lq.prepend(bar); lock();
+  bar.onclick = e => { const b = e.target.closest('[data-g]'); if (!b || bar.dataset.done) return; bar.dataset.done = 1;
+    const g = b.dataset.g; bar.querySelectorAll('[data-g]').forEach(x => { x.disabled = true; if (x.dataset.g === q.subN) x.classList.add('okp'); });
+    if (g) { b.classList.add(g === q.subN ? 'okp' : 'nop'); bar.querySelector('.vpre-fb').innerHTML = g === q.subN ? '<span class="good">Tepat! Sekarang kerjain pakai cara itu.</span>' : `<span class="bad">Bukan.</span> Polanya <b>${q.subN}</b>. Coba lihat lagi kenapa.`; }
+    tag.forEach(x => x.style.visibility = ''); unlock(); };
+}
+// --- TKP: urutkan jawaban ---
+const rankOn = t => RANK.includes(t.id);
+function bindRank(root, q, done) {
+  const order = []; const btns = [...root.querySelectorAll('.lq .opt')];
+  const lq = root.querySelector('.lq'); const bar = document.createElement('div'); bar.className = 'vpre';
+  bar.innerHTML = `<b>Urutkan dari yang paling bagus.</b> Tap pilihan berurutan: tap pertama = menurut lu <b>5 poin</b>, berikutnya 4, 3, 2. <button class="vz-b" data-r="reset">Ulang urutan</button>`;
+  lq.prepend(bar);
+  const paint = () => btns.forEach((b, i) => { const k = order.indexOf(i); let m = b.querySelector('.rk'); if (k < 0) { if (m) m.remove(); return; } if (!m) { m = document.createElement('em'); m.className = 'rk'; b.append(m); } m.textContent = (5 - k) + ' poin'; });
+  bar.querySelector('[data-r]').onclick = () => { order.length = 0; paint(); };
+  btns.forEach((b, i) => b.onclick = () => { if (order.includes(i)) return; order.push(i); if (order.length === btns.length - 1) order.push(btns.findIndex((_, j) => !order.includes(j))); paint();
+    if (order.length === btns.length) { bar.remove(); done(order[0], order.slice()); } });
+}
+function rankHTML(q, order) {
+  const real = q.scores, gap = order.reduce((s, i, k) => s + Math.abs((5 - k) - real[i]), 0);
+  const ok = order.filter((i, k) => real[i] === 5 - k).length;
+  const why = {5: 'Tuntas, sesuai aturan, empati, dan ada solusi nyata/jangka panjang.', 4: 'Baik dan sesuai aturan, tapi kurang tuntas atau kurang proaktif.', 3: 'Netral: menunda, normatif, atau sekadar menjalankan prosedur.', 2: 'Pasif atau melempar ke orang lain.', 1: 'Menolak, melanggar aturan, atau merugikan orang lain.'};
+  const rows = q.opts.map((o, i) => ({o, i, r: real[i], me: 5 - order.indexOf(i)})).sort((a, b) => b.r - a.r);
+  return `<div class="rank"><h3>Urutan lu vs urutan yang benar</h3><p style="margin:0 0 8px">${ok} dari ${q.opts.length} posisi pas · selisih total ${gap} poin ${gap <= 2 ? '· mantap!' : gap <= 5 ? '· sudah dekat' : '· pelajari pola skornya'}</p>
+  <table class="rt"><tr><th>Benar</th><th>Lu</th><th>Pilihan</th></tr>${rows.map(x => `<tr class="${x.me === x.r ? 'okr' : ''}"><td><b>${x.r}</b></td><td>${x.me}</td><td>${x.o}<small>${why[x.r]}</small></td></tr>`).join('')}</table></div>`;
+}
+window.INT = {how, bind, pre, rankOn, bindRank, rankHTML, PLAY, steps};
 }
 
 </script>
@@ -1985,8 +2393,9 @@ function render() {
     const ws = weakSub(t.id), q = f.ex || (f.ex = genFor(t, ws));
     main.innerHTML = `${stepper()}
     <section class="card lesson"><div class="lq"><div class="kick"><span class="pill ${G2.c}">${G2.n}</span>${t.baru ? '<span class="pill p">Baru 2026</span>' : ''}${tgtTag(t)}<h2>Contoh soal: ${t.n}</h2>${q.subN ? `<span class="pill b">Jenis: ${q.subN}${ws === q.sub ? ' · paling sering lu salahin' : ''}</span>` : ''}${hasLv(t) ? `<span class="pill">Level ${q.lv} · ${LVN[q.lv]}</span>` : ''}</div>${qHTML(q)}${optsHTML(q, true, -1)}</div>
-      <div class="le"><h3>${I.bolt}Jurus cepat</h3><ul class="jurus">${t.j.map(x => `<li>${x}</li>`).join('')}</ul>${t.k ? `<h3 style="color:var(--amber)">${I.clock}Jurus kepepet</h3><ul class="jurus">${t.k.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<h3>${I.check}Cara ngerjain contoh ini</h3><div class="how">${q.e}</div></div></section>
+      <div class="le"><h3>${I.bolt}Jurus cepat</h3><ul class="jurus">${t.j.map(x => `<li>${x}</li>`).join('')}</ul>${t.k ? `<h3 style="color:var(--amber)">${I.clock}Jurus kepepet</h3><ul class="jurus">${t.k.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<h3>${I.check}Cara ngerjain contoh ini</h3>${INT.how(q, t, true)}</div></section>
     <div class="navbar"><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="other">${I.redo}Contoh lain</button>${MATERI[t.id] ? `<button class="btn ghost" id="bmat">${I.doc}${f.hasMat ? 'Balik ke materi' : 'Baca materi'}</button>` : ''}</span><button class="btn lg" id="go">Coba kerjakan ${I.arrow}</button></div>`;
+    INT.bind(main);
     $('#other').onclick = () => { f.ex = null; render(); };
     if ($('#bmat')) $('#bmat').onclick = () => { f.hasMat = true; f.step = 'mat'; render(); };
     $('#go').onclick = () => { f.step = 'try'; f.k = 0; f.res = []; f.rem = null; f.total = triesFor(t); render(); };
@@ -2023,12 +2432,13 @@ function render() {
       const last = f.k + 1 >= f.total;
       $('#fb').innerHTML = `<h3 class="${ok ? 'good' : 'bad'}">${q.tkp ? `${pts} dari 5 poin` : ok ? 'Benar!' : `Kurang tepat, jawabannya ${L[q.a]}`}</h3>${adapt}
         <p style="margin:0 0 12px"><span class="pill ${sec <= TG ? 'g' : 'a'}">${sec} detik · ${sec <= TG ? 'sesuai target' : `lewat ${sec - TG} detik dari target`}</span></p>
-        <h3>${I.bolt}Cara cepatnya</h3><div class="how">${q.e}</div>${t.k ? `<h3 style="color:var(--amber);margin-top:14px">${I.clock}Kalau kepepet</h3><ul class="jurus">${t.k.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<p style="margin:18px 0 0"><button class="btn" id="nx">${last ? 'Lihat ringkasan' : 'Soal berikutnya'} ${I.arrow}</button></p>`;
+        ${f.rk ? INT.rankHTML(q, f.rk) : ''}<h3>${I.bolt}Cara cepatnya</h3>${INT.how(q, t)}${t.k ? `<h3 style="color:var(--amber);margin-top:14px">${I.clock}Kalau kepepet</h3><ul class="jurus">${t.k.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<p style="margin:18px 0 0"><button class="btn" id="nx">${last ? 'Lihat ringkasan' : 'Soal berikutnya'} ${I.arrow}</button></p>`;
+      INT.bind($('#fb'));
       $('#nx').onclick = () => { if (last) { f.step = 'sum'; } else f.k++; render(); }; $('#nx').focus();
       setKeys(e => { if (e.key === 'Enter') { e.preventDefault(); $('#nx').click(); } });
     };
-    bindOpts(answer);
-    setKeys(e => { const i = 'abcde'.indexOf(e.key.toLowerCase()); if (i >= 0 && i < q.opts.length) answer(i); });
+    f.rk = null; if (INT.rankOn(t)) INT.bindRank(main, q, (first, order) => { f.rk = order; answer(first); }); else bindOpts(answer); INT.pre(t, q, main);
+    setKeys(e => { const i = 'abcde'.indexOf(e.key.toLowerCase()); if (i >= 0 && i < q.opts.length && !main.querySelector('.vlock') && !INT.rankOn(t)) answer(i); });
   } else if (f.step === 'sum') {
     const c = f.res.filter(r => r.ok).length, ms = f.res.reduce((a, r) => a + r.ms, 0), sec = Math.round(ms / f.res.length / 1000);
     if (!f.saved) { f.saved = true; S.sessions.push({t: Date.now(), ids: [t.id], n: f.res.length, c, pts: f.res.reduce((a, r) => a + r.pts, 0), ms}); if (S.sessions.length > 300) S.sessions.shift(); f.all.push({id: t.id, c, n: f.res.length, sec}); save(); }
